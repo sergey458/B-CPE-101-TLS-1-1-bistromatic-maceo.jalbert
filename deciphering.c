@@ -5,12 +5,14 @@
 ** Program which transform a ciphe to 0123456789
 */
 
-int deciphering(char *key, char *ciphe)
+#include "include/my.h"
+
+char *deciphering(char *key, char *ciphe)
 {
     int j = 0;
     int lock = 0;
     int minilock = 0;
-    
+
     while (ciphe[j] != '\0') {
         for (int i = 0; i < 10; i++) {
             if (ciphe[j] == key[i]) {
@@ -40,6 +42,9 @@ int main()
     char *ptr1 = &key[0];
     char ciphe[] = "(J*(I+HG-FE/DC%B)*A)";
     char *ptr2 = &ciphe[0];
+    char *result;
 
-    return deciphering(ptr1, ptr2);
+    result = deciphering(ptr1, ptr2);
+    my_putstr(result);
+    return 0;
 }

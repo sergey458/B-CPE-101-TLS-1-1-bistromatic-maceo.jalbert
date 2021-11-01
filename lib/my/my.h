@@ -44,5 +44,5 @@ void my_rev_params(int lenght, char **array);
 void my_sort_params(int lenght, char **array);
 int str_len(char *str);
 char *my_strdup(char const *src);
-void *my_memset(void *s, int c, int n);
+void my_memset(char *s, int c, int n);
 #endif/* MY_H_ */

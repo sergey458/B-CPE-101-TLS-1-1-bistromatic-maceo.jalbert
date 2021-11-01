@@ -49,10 +49,7 @@ SRC	=	lib/my/my_compute_power_rec.c	\
 		lib/my/my_strstr.c		\
 		lib/my/my_strupcase.c		\
 		lib/my/my_swap.c		\
-		lib/my/my_memset.c		\
-		lib/my/my_strtol.c		\
-		lib/my/my_revstrtol.c		\
-		lib/my/my_inttos.c
+		lib/my/my_memset.c
 
 OBJ	=	$(SRC:.c=.o)
 
