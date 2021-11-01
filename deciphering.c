@@ -45,6 +45,5 @@ int main()
     char *result;
 
     result = deciphering(ptr1, ptr2);
-    my_putstr(result);
     return 0;
 }
