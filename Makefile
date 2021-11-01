@@ -7,7 +7,10 @@
 
 EXEC	=	calc
 
-PROG	=	eval_expr.c
+PROG	=	eval_expr.c	\
+		deciphering.c	\
+		my_atoi.c	\
+		parentheses_maneger.c
 
 MAIN	=	main.c
 
