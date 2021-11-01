@@ -9,13 +9,8 @@
 #include <unistd.h>
 #include <string.h>
 #include "bistromatic.h"
-
-/*
-** Replace these lines with an include of a header file containing these prototypes
-*/
-void  my_putstr(char const *);
-int   my_strlen(char const *);
-int   my_atoi(char const *);
+#include "include/my.h"
+#include "include/bistromatic.h"
 
 static char  *get_expr(unsigned int size)
 {
