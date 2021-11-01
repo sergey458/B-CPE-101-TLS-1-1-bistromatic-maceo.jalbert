@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2021
+** main
+** File description:
+** main for eval-expr of bistro matic
+*/
+
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
