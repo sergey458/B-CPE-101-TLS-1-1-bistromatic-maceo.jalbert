@@ -10,28 +10,15 @@
 char *deciphering(char *key, char *ciphe)
 {
     int j = 0;
-    int lock = 0;
-    int minilock = 0;
+    
 
     while (ciphe[j] != '\0') {
         for (int i = 0; i < 10; i++) {
             if (ciphe[j] == key[i]) {
-                ciphe[j] = i;
-                my_putchar(ciphe[j] + 48);
-                lock = 1;
-            }
-        }
-        if (lock == 0) {
-            for (int k = 0; k < 10; k++) {
-                if (ciphe[j] != key[k] && minilock == 0) {
-                    my_putchar(ciphe[j]);
-                    minilock = 1;
-                }
+                ciphe[j] = i + 48;
             }
         }
         j++;
-        lock = 0;
-        minilock = 0;
     }
     return ciphe;
 }
