@@ -51,6 +51,7 @@ char *infin_add(char *l_opp, char *r_opp, char base_last)
     char *result = NULL;
     long len = 0;
     int ret = 0;
+    int index = 0;
 
     len = my_strlen(l_opp) + my_strlen(r_opp);
     result = malloc(sizeof(char) * (len + 1));
@@ -58,7 +59,7 @@ char *infin_add(char *l_opp, char *r_opp, char base_last)
     fill_operator(&l_opp, &r_opp);
     l_opp = my_revstr(l_opp);
     r_opp = my_revstr(r_opp);
-    for (int index = 0; l_opp[index] != '\0'; index++) {
+    for (index = 0; l_opp[index] != '\0'; index++) {
         result[index] = l_opp[index] + r_opp[index] + ret - '0';
         if (result[index] > base_last) {
             ret = 1;
@@ -67,6 +68,8 @@ char *infin_add(char *l_opp, char *r_opp, char base_last)
             ret = 0;
         }
     }
+    if (ret == 1)
+        result[index] = '1';
     result = my_revstr(result);
     return result;
 }

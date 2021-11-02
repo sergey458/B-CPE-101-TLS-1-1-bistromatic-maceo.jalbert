@@ -15,6 +15,7 @@ char *my_revstr(char *str)
     int len;
 
     len = my_strlen(str);
+    str = my_strdup(str);
     rev_cmpt = len - 1;
     while (rev_cmpt - cmpt > 0) {
         temp = str[cmpt];
