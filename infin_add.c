@@ -1,0 +1,51 @@
+/*
+** EPITECH PROJECT, 2021
+** infin_add
+** File description:
+** infin_add
+*/
+
+#include "include/my.h"
+#include <stdlib.h>
+
+char *set_zero(int length1, int length2, char *nb)
+{
+    char *result = NULL;
+    int index = 0;
+
+    result = malloc(sizeof(char) * (length2 - 1));
+    my_memset(result, '0', length2);
+    while (index < length1) {
+        result[index] = nb[index];
+        index++;
+    }
+    return result;
+}
+
+void fill_operator(char **nb1, char **nb2)
+{
+    int length1 = 0;
+    int length2 = 0;
+
+    length1 = my_strlen(*nb1);
+    length2 = my_strlen(*nb2);
+    if (length1 < length2) {
+        *nb1 = set_zero(length1, length2, *nb1);
+    } else {
+        *nb2 = set_zero(length2, length1, *nb2);
+    }
+}
+
+char *infin_add(char *l_opp, char *r_opp)
+{
+    char *result = NULL;
+    long len = 0;
+
+    len = my_strlen(l_opp) + my_strlen(r_opp);
+    result = malloc(sizeof(char) * (len + 1));
+    my_memset(result, '0', len);
+    l_opp = my_revstr(l_opp);
+    r_opp = my_revstr(r_opp);
+    fill_operator(&l_opp, &r_opp);
+    return result;
+}
