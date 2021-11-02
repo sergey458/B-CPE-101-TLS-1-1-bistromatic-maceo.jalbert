@@ -11,12 +11,13 @@
 char *set_zero(int length1, int length2, char *nb)
 {
     char *result = NULL;
-    int index = 0;
+    int diff = length2 - length1;
+    int index = diff;
 
     result = malloc(sizeof(char) * (length2 - 1));
     my_memset(result, '0', length2);
-    while (index < length1) {
-        result[index] = nb[index];
+    while (index < length2) {
+        result[index] = nb[index - diff];
         index++;
     }
     return result;
@@ -44,8 +45,8 @@ char *infin_add(char *l_opp, char *r_opp)
     len = my_strlen(l_opp) + my_strlen(r_opp);
     result = malloc(sizeof(char) * (len + 1));
     my_memset(result, '0', len);
+    fill_operator(&l_opp, &r_opp);
     l_opp = my_revstr(l_opp);
     r_opp = my_revstr(r_opp);
-    fill_operator(&l_opp, &r_opp);
     return result;
 }
