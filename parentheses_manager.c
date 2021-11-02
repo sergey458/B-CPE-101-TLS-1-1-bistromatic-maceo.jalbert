@@ -16,7 +16,7 @@ int find_back_par(char *expr, int index)
     return index;
 }
 
-char *parentheses_opp(char *base, cahr *ops, char *expr, int size)
+char *parentheses_opp(char *base, char *ops, char *expr, int size)
 {
     int start = 0;
     int end = 0;
