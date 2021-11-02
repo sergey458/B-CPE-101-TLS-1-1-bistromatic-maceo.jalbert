@@ -46,12 +46,23 @@ Test(base_fct, my_atoi)
 Test(base_fct, infin_add_2_pos)
 {
     char *l_opp = "12";
-    char *r_opp = "7";
+    char *r_opp = "9";
     char base_last = '9';
     char *result = NULL;
 
     result = infin_add(l_opp, r_opp, base_last);
-    cr_assert_str_eq(result, "20");
+    cr_assert_str_eq(result, "021");
+}
+
+Test(base_fct, infin_add_up_limit)
+{
+    char *l_opp = "99";
+    char *r_opp = "9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "108");
 }
 
 Test(base_fct, deciphering)
