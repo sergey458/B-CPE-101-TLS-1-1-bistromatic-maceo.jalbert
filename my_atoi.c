@@ -5,6 +5,8 @@
 ** my_atoi is based on the fct atoi
 */
 
+#include "include/my.h"
+
 int my_atoi(char *str_nbr)
 {
     int indent = 1;
