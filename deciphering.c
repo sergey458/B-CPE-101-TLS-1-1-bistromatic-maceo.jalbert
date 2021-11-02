@@ -26,16 +26,3 @@ char *deciphering(char *key, char *ciphe)
     }
     return ptr;
 }
-
-int main(void)
-{
-    char key[] = "ABCDEFGHIJKLMOPQ";
-    char *ptr1 = &key[0];
-    char ciphe[] = "JKLMOPQ";
-    char *ptr2 = &ciphe[0];
-    char *result;
-
-    result = deciphering(ptr1, ptr2);
-    my_putstr(result);
-    return 0;
-}

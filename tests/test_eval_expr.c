@@ -1,3 +1,4 @@
+
 /*
 ** EPITECH PROJECT, 2021
 ** tests
@@ -10,6 +11,8 @@
 #include "../include/my.h"
 
 void fill_operator(char **nb1, char **nb2);
+
+TestSuite(base_fct);
 
 Test(base_fct, fill_operator_1)
 {
@@ -29,4 +32,34 @@ Test(base_fct, fill_operator_2)
     fill_operator(&nbr1, &nbr2);
     cr_assert_str_eq(nbr1, "012");
     cr_assert_str_eq(nbr2, "123");
+}
+
+Test(base_fct, my_atoi)
+{
+    char *str_nbr = "12";
+    int result = 0;
+
+    result = my_atoi(str_nbr);
+    cr_assert_eq(result, 12);
+}
+
+Test(base_fct, infin_add_2_pos)
+{
+    char *l_opp = "12";
+    char *r_opp = "7";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "20");
+}
+
+Test(base_fct, deciphering)
+{
+    char key[] = "0123456789ABC";
+    char ciphe[] = "A+1*30";
+    char *result;
+
+    result = deciphering(key, ciphe);
+    cr_assert_str_eq(result, ":+1*30");
 }
