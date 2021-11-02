@@ -66,6 +66,7 @@ all: $(MAIN)
 
 clean:
 	rm -f *~
+	rm -f *#
 
 fclean: clean
 	rm -f $(OBJ)
