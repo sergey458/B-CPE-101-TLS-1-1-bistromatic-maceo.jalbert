@@ -22,16 +22,3 @@ char *deciphering(char *key, char *ciphe)
     }
     return ciphe;
 }
-
-int main()
-{
-    char key[] = "ABCDEFGHIJ";
-    char *ptr1 = &key[0];
-    char ciphe[] = "(J*(I+HG-FE/DC%B)*A)";
-    char *ptr2 = &ciphe[0];
-    char *result;
-
-    result = deciphering(ptr1, ptr2);
-    my_putstr(result);
-    return 0;
-}

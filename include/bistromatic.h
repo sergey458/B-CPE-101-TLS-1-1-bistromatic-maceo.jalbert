@@ -24,7 +24,9 @@
 #define SYNTAX_ERROR_MSG "syntax error"
 #define ERROR_MSG        "error"
 
-char *eval_expr(char const *base, char const *ops,
-                char const *expr, unsigned int size);
+char *eval_expr(char *base, char *ops,
+                char *expr, unsigned int size);
 int atoi(const char *nptr);
+void fill_operator(char **nbr1, char **nbr2);
+char *deciphering(char *key, char *ciphe);
 #endif
