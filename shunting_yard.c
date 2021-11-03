@@ -6,10 +6,7 @@
 */
 
 #include <stdlib.h>
-
-void push(char input);
-char pop(void);
-char showtop(void);
+#include "include/bistromatic.h"
 
 char *my_strcat_s(char *dest, char const *src)
 {
@@ -29,7 +26,7 @@ char *my_strcat_s(char *dest, char const *src)
     return (dest);
 }
 
-int what_is_c(char c)
+int wat_c(char c)
 {
     if (c == '%' || c == '*' || c == '/')
         return (5);
@@ -47,23 +44,26 @@ int what_is_c(char c)
 char *shunting_yard(char **str, int limit)
 {
     char *betterstring;
-    int cnt = 0;
+    stack_t stack = initialize(*void);
 
-    betterstring = malloc(sizeof(char) * 10000);
-    for (cnt = 0 ; (cnt != limit) ; cnt++); {
-        if (what_is_c(str[cnt][1]) >= 4) {
-	    while (what_is_c(showtop) <= what_is_c(str[cnt][1]))
-                betterstring = my_strcat_s(betterstring,pop);
-            push(str[cnt][1]); }
-        if (what_is_c(str[cnt][1]) == 3)
-            push(str[cnt][1]);
-        if (what_is_c(str[cnt][1]) == 2) {
-            while (showtop != '(') 
-                my_strcat_s(betterstring,pop);
-            pop; }
-        else my_strcat_s(betterstring,str[cnt]);
+    betterstring = malloc(sizeof(char) * limit * 100);
+    for (int cnt = 0; cnt < (limit + 1); cnt++) {
+        if (wat_c(str[cnt][0]) >= 4) {
+            for (int cnt1 = cnt; wat_c(str[cnt1][0]) <= wat_c(showtop[0]); cnt1++)
+                my_strcat_s(betterstring, pop); 
+            push(str[cnt]);
+        }
+        if (wat_c(str[cnt][0]) == 3)
+            push(str[cnt]);
+        if (wat_c(str[cnt][0]) == 4) {
+            for (int cnt2 = cnt; wat_c(str[cnt][0]) != 3 ; cnt2++;)
+                my_strcat_s(betterstring, pop);
+            pop;
+        }
+        if (wat_c(str[cnt][0]) == 1)
+            push(str[cnt]);
     }
-    while (showtop != 'S')
-        my_strcat_s(betterstring,pop);
+    while (showtop != NULL)
+        my_strcat_s(betterstring, pop);
     return (betterstring);
 }
