@@ -87,7 +87,7 @@ Test(base_fct, deciphering)
 Test(base_fct, shunting_yard)
 {
     char **pt_str = NULL;
-    int limit = 1;
+    int limit = 2;
     char *result = NULL;
 
     pt_str = malloc(sizeof(char**) * 4);
