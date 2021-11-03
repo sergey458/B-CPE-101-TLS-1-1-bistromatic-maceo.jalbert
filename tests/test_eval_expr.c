@@ -51,7 +51,7 @@ Test(base_fct, infin_add_2_pos)
     char *result = NULL;
 
     result = infin_add(l_opp, r_opp, base_last);
-    cr_assert_str_eq(result, "021");
+    cr_assert_str_eq(result, "21");
 }
 
 Test(base_fct, infin_add_up_limit)

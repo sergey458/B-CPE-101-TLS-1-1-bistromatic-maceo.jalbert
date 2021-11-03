@@ -1,3 +1,4 @@
+
 ##
 ## EPITECH PROJECT, 2021
 ## Makefile
@@ -10,7 +11,9 @@ EXEC	=	calc
 PROG	=	eval_expr.c	\
 		deciphering.c	\
 		my_atoi.c	\
-		infin_add.c
+		infin_add.c	\
+		stack.c		\
+		#spliter.c
 
 MAIN	=	main.c
 

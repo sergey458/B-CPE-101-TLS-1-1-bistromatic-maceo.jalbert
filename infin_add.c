@@ -8,7 +8,7 @@
 #include "include/my.h"
 #include <stdlib.h>
 
-char *set_zero(int length1, int length2, char *nb)
+static char *set_zero(int length1, int length2, char *nb)
 {
     char *result = NULL;
     int diff = length2 - length1;
@@ -46,6 +46,13 @@ char base_last(char *base)
     result = len + '0' - 1;
 }
 
+static char *rem_zero(char *str_nbr)
+{
+    int i = 0;
+    for (i; str_nbr[i] == '0'; i++);
+    return &str_nbr[i];
+}
+
 char *infin_add(char *l_opp, char *r_opp, char base_last)
 {
     char *result = NULL;
@@ -71,5 +78,6 @@ char *infin_add(char *l_opp, char *r_opp, char base_last)
     if (ret == 1)
         result[index] = '1';
     result = my_revstr(result);
+    result = rem_zero(result);
     return result;
 }
