@@ -24,6 +24,21 @@
 #define SYNTAX_ERROR_MSG "syntax error"
 #define ERROR_MSG        "error"
 
+typedef struct element_s element_t;
+struct element_s {
+    char *str_nbr;
+    element_t *next;
+};
+
+typedef struct stack_s stack_t;
+struct stack_s {
+    element_t *first;
+};
+
+stack_t initialise(void);
+void push(stack_t *stack, char *new_str_nbr);
+char *pop(stack_t *stack);
+char *showtop(stack_t *stack);
 char *eval_expr(char *base, char *ops,
                 char *expr, unsigned int size);
 int my_atoi(char *nptr);
