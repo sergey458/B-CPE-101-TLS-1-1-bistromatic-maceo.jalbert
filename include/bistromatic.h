@@ -39,6 +39,9 @@ stack_t *initialize(void);
 void push(stack_t *stack, char *new_str_nbr);
 char *pop(stack_t *stack);
 char *showtop(stack_t *stack);
+char *my_strcat_s(char *dest, char const *src);
+int wat_c(char c);
+char *shunting_yard(char **str, int limit);
 char *eval_expr(char *base, char *ops,
                 char *expr, unsigned int size);
 int my_atoi(char *nptr);

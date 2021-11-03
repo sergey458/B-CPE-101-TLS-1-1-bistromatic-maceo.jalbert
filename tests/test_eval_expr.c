@@ -83,3 +83,20 @@ Test(base_fct, deciphering)
     result = deciphering(key, ciphe);
     cr_assert_str_eq(result, ":+1*30");
 }
+
+Test(base_fct, shunting_yard)
+{
+    char **pt_str = NULL;
+    int limit = 1;
+    char *result = NULL;
+
+    pt_str = malloc(sizeof(char**) * 4);
+    pt_str[0] = malloc(sizeof(char*) * 4);
+    pt_str[0] = "123";
+    pt_str[1] = malloc(sizeof(char*) * 2);
+    pt_str[1] = "+";
+    pt_str[2] = malloc(sizeof(char*) * 3);
+    pt_str[2] = "23";
+    result = shunting_yard(pt_str, limit);
+    cr_assert_str_eq(result, "123 21 +");
+}
