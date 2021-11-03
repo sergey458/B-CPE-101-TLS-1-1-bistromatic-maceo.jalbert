@@ -34,13 +34,22 @@ Test(base_fct, fill_operator_2)
     cr_assert_str_eq(nbr2, "123");
 }
 
-Test(base_fct, my_atoi)
+Test(base_fct, my_atoi_pos)
 {
     char *str_nbr = "12";
     int result = 0;
 
     result = my_atoi(str_nbr);
     cr_assert_eq(result, 12);
+}
+
+Test(base_fct, my_atoi_neg)
+{
+    char *str_nbr = "-12";
+    int result = 0;
+
+    result = my_atoi(str_nbr);
+    cr_assert_eq(result, -12);
 }
 
 Test(base_fct, infin_add_2_pos)
