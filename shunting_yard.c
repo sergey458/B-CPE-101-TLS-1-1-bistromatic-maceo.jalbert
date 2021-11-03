@@ -44,26 +44,26 @@ int wat_c(char c)
 char *shunting_yard(char **str, int limit)
 {
     char *betterstring;
-    stack_t stack = initialize(*void);
+    stack_t *stack = initialize();
 
     betterstring = malloc(sizeof(char) * limit * 100);
     for (int cnt = 0; cnt < (limit + 1); cnt++) {
         if (wat_c(str[cnt][0]) >= 4) {
-            for (int cnt1 = cnt; wat_c(str[cnt1][0]) <= wat_c(showtop[0]); cnt1++)
-                my_strcat_s(betterstring, pop); 
-            push(str[cnt]);
+            for (int cnt1 = cnt; wat_c(str[cnt1][0]) <= wat_c(showtop(stack)[0]); cnt1++)
+                my_strcat_s(betterstring, (const char*)pop(stack)); 
+            push(stack, str[cnt]);
         }
         if (wat_c(str[cnt][0]) == 3)
-            push(str[cnt]);
+            push(stack, str[cnt]);
         if (wat_c(str[cnt][0]) == 4) {
-            for (int cnt2 = cnt; wat_c(str[cnt][0]) != 3 ; cnt2++;)
-                my_strcat_s(betterstring, pop);
-            pop;
+            for (int cnt2 = cnt; wat_c(str[cnt][0]) != 3 ; cnt2++)
+                my_strcat_s(betterstring, (const char*)pop(stack));
+            pop(stack);
         }
         if (wat_c(str[cnt][0]) == 1)
-            push(str[cnt]);
+            push(stack, str[cnt]);
     }
     while (showtop != NULL)
-        my_strcat_s(betterstring, pop);
+        my_strcat_s(betterstring, (const char*)pop(stack));
     return (betterstring);
 }

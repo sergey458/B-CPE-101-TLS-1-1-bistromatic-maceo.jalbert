@@ -10,7 +10,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-stack_t *initialise(void)
+stack_t *initialize(void)
 {
     stack_t *stack = malloc(sizeof(*stack));
     element_t *element = malloc(sizeof(*element));

@@ -35,7 +35,7 @@ struct stack_s {
     element_t *first;
 };
 
-stack_t initialise(void);
+stack_t *initialize(void);
 void push(stack_t *stack, char *new_str_nbr);
 char *pop(stack_t *stack);
 char *showtop(stack_t *stack);
