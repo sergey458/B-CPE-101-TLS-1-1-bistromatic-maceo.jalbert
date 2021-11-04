@@ -6,7 +6,20 @@
 */
 
 #include "include/my.h"
+#include "bistromatic.h"
 #include <stdlib.h>
+
+char *do_str_malloc(int len)
+{
+    char *result = NULL;
+
+    result = malloc(sizeof(char) * (len + 1));
+    if (result == 0) {
+        my_putstr(ERROR_MSG);
+        exit(EXIT_MALLOC);
+    }
+    return result;
+}
 
 static char *set_zero(int length1, int length2, char *nb)
 {
@@ -14,7 +27,7 @@ static char *set_zero(int length1, int length2, char *nb)
     int diff = length2 - length1;
     int index = diff;
 
-    result = malloc(sizeof(char) * (length2 - 1));
+    result = do_str_malloc(length2 - 1);
     my_memset(result, '0', length2);
     while (index < length2) {
         result[index] = nb[index - diff];
@@ -53,27 +66,34 @@ static char *rem_zero(char *str_nbr)
     return &str_nbr[i];
 }
 
-char *infin_add(char *l_opp, char *r_opp, char base_last)
+char *initilize_add(char *l_opp, char *r_opp)
 {
-    char *result = NULL;
     long len = 0;
-    int ret = 0;
-    int index = 0;
+    char *result = NULL;
 
     len = my_strlen(l_opp) + my_strlen(r_opp);
-    result = malloc(sizeof(char) * (len + 1));
+    result = do_str_malloc(len + 1);
     my_memset(result, '0', len);
     fill_operator(&l_opp, &r_opp);
     l_opp = my_revstr(l_opp);
     r_opp = my_revstr(r_opp);
+    return result;
+}
+
+char *infin_add(char *l_opp, char *r_opp, char base_last)
+{
+    char *result = NULL;
+    int ret = 0;
+    int index = 0;
+
+    result = initialize_add(l_opp, r_opp);
     for (index = 0; l_opp[index] != '\0'; index++) {
         result[index] = l_opp[index] + r_opp[index] + ret - '0';
         if (result[index] > base_last) {
             ret = 1;
             result[index] -= base_last - '0' + 1;
-        } else {
+        } else
             ret = 0;
-        }
     }
     if (ret == 1)
         result[index] = '1';
