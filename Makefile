@@ -13,8 +13,8 @@ PROG	=	eval_expr.c	\
 		my_atoi.c	\
 		infin_add.c	\
 		stack.c		\
-		shunting_yard.c
-		#spliter.c
+		shunting_yard.c	\
+		spliter.c
 
 MAIN	=	main.c
 
