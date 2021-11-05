@@ -24,6 +24,8 @@ char *rem_zero(char *nbr, int spacing, char limit)
     int i = 0;
 
     for (i; (is_nbr(nbr[i]) < limit | nbr[i] == '0') && nbr[i] != '\0' ; i++);
+    if (i - spacing < 0)
+        return nbr;
     return &nbr[i - spacing];
 }
 
@@ -31,6 +33,7 @@ char *rem_zero(char *nbr, int spacing, char limit)
 static char *set_zero(int length1, int length2, char *nb)
 {
     char *result = NULL;
+
     int diff = length2 - length1;
     int index = diff;
 
@@ -38,7 +41,7 @@ static char *set_zero(int length1, int length2, char *nb)
     my_memset(result, '0', length2);
     while (index < length2) {
         result[index] = nb[index - diff];
-	index++;
+        index++;
     }
     return result;
 }
@@ -51,9 +54,8 @@ void fill_operator(char **nb1, char **nb2)
 
     length1 = my_strlen(*nb1);
     length2 = my_strlen(*nb2);
-    if (length1 < length2) {
+    if (length1 < length2)
         *nb1 = set_zero(length1, length2, *nb1);
-    } else {
+    else
         *nb2 = set_zero(length2, length1, *nb2);
-    }
 }

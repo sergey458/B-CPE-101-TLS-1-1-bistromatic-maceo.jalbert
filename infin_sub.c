@@ -33,9 +33,9 @@ static char *initialize_sub(char **l_opp, char **r_opp)
     len = my_strlen(*l_opp) + my_strlen(*r_opp);
     result = do_str_malloc(len);
     my_memset(result, '0', len);
+    fill_operator(l_opp, r_opp);
     *l_opp = my_revstr(*l_opp);
     *r_opp = my_revstr(*r_opp);
-    fill_operator(l_opp, r_opp);
     return result;
 }
 
@@ -55,8 +55,8 @@ char *unsigned_sub(char *l_opp, char *r_opp, char base_last)
             ret = 0;
         }
     }
-    rem_zero(result, 1, '2');
     result = my_revstr(result);
+    result = rem_zero(result, 1, '2');
     if (ret == 1)
         result[0]  = '-';
     else
@@ -67,12 +67,14 @@ char *unsigned_sub(char *l_opp, char *r_opp, char base_last)
 char *infin_sub(char *l_opp, char *r_opp, char base_last)
 {
     char *result = NULL;
+    char ret_sign = '+';
 
     if (is_nbr(l_opp[0]) == 0) {
         write(2, "error: (in set_rem_sign) not a nbr", 35);
         exit(EXIT_USAGE);
     }
     if (l_opp[0] == '-' && r_opp[0] == '-') {
+        sort_without_sign(&l_opp, &r_opp, &ret_sign);
         result = unsigned_sub(&r_opp[1], &l_opp[1], base_last);
         if (result[0] == '-')
             result = set_sign(result, '+');
@@ -90,7 +92,8 @@ char *infin_sub(char *l_opp, char *r_opp, char base_last)
         result = set_sign(result, '+');
         return result;
     }
-    result = unsigned_sub(l_opp, r_opp, base_last);
-    result = rem_zero(result, 0, '1');
+    sort_without_sign(&l_opp, &r_opp, &ret_sign);
+    result = unsigned_sub(r_opp, l_opp, base_last);
+    result = set_sign(result, ret_sign);
     return result;
 }

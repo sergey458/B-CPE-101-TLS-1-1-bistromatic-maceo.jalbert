@@ -15,7 +15,8 @@ PROG	=	eval_expr.c	\
 		infin_sub.c	\
 		base_tools.c	\
 		stack.c		\
-		spliter.c
+		spliter.c	\
+		comparator.c
 
 MAIN	=	main.c
 
