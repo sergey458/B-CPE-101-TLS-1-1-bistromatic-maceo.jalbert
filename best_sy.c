@@ -6,12 +6,16 @@
 */
 
 #include "include/bistromatic.h"
+#include "include/my.h"
 #include <unistd.h>
 #include <stdlib.h>
+
+char *Showtop0(void);
 
 char *my_strcat_s(char *dest, char const *src)
 {
     int cnt = 0;
+
     for (int cnt2 = cnt; dest[cnt] != '\0'; cnt2++)
         cnt++;
     dest[cnt] = ' ';
@@ -39,19 +43,19 @@ int wat_c(char *c)
     return(0);
 }
 
-char *s_yard(char *best_sy, char *new, int wat_cr)
+char *s_yard(char *best_sy, char *new, int wat_cr, stack_t *stack)
 {
     if (wat_cr == 1)
         best_sy = my_strcat_s(best_sy,new);
     else if (wat_cr >= 4) {
-        while (wat_c(new) <= wat_c(showtop(stack)[0])
+        while (wat_c(new) <= wat_c(showtop(stack)))
             best_sy = my_strcat_s(best_sy,pop(stack));
-        push(stack,new)
+        push(stack, new);
     }
     else if (wat_cr == 3)
         push(stack,new);
     else if (wat_cr == 2)
-        while (wat_c(showtop) != 3)
+        while (wat_c(showtop(stack)) != 3)
             best_sy=(my_strcat_s(best_sy, pop(stack)));
     return (best_sy);
 }
@@ -65,9 +69,9 @@ char *best_sy(char **str, int limit)
     best_sy_s = malloc(sizeof(char) * limit * 100);
     for (int cnt = 0; cnt <= limit; cnt++) {
         wat_cr = wat_c(str[cnt]);
-        best_sy_s = funk(best_sy_s, str[cnt], wat_cr);
+        best_sy_s = s_yard(best_sy_s, str[cnt], wat_cr, stack);
     }
-    while (wat_c(showtop) != 0)
+    while (wat_c(showtop(stack)) != 0)
         best_sy_s = my_strcat_s(best_sy_s,pop(stack));
     my_putstr(best_sy_s);
 }
