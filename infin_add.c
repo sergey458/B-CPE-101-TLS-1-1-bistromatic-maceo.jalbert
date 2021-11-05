@@ -8,6 +8,7 @@
 #include "include/my.h"
 #include "include/bistromatic.h"
 #include <stdlib.h>
+#include <unistd.h>
 
 char *do_str_malloc(int len)
 {
@@ -69,6 +70,23 @@ char *infin_add(char *l_opp, char *r_opp, char base_last)
 {
     char *result = NULL;
 
-    result = unsigned_add(l_opp, r_opp, base_last);
+    if (is_nbr(l_opp[0]) == 0) {
+        write(2, "error: (in set_rem_sign) not a nbr", 35);
+	exit(EXIT_USAGE);
+    }
+    if (l_opp[0] == '-' && r_opp[0] == '-') {
+        result = unsigned_add(&l_opp[1], &r_opp[1], base_last);
+        result = set_sign(result, '-');
+        return result;
+    }
+    if (l_opp[0] == '-' && is_nbr(r_opp[0]) == '2') {
+        result = unsigned_sub(r_opp, &l_opp[1], base_last);
+        return result;
+    }
+    if (is_nbr(l_opp[0]) == '2' && r_opp[0] == '-') {
+        result = unsigned_sub(l_opp, &r_opp[1], base_last);
+        return result;
+    }
+    unsigned_add(l_opp, r_opp, base_last);
     return result;
 }

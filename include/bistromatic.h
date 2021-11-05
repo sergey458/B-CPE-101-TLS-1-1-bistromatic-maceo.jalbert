@@ -51,6 +51,6 @@ char *best_sy(char **str, int limit);
 char is_nbr(char nbr);
 char *unsigned_add(char *l_opp, char *r_opp, char base_last);
 char *set_sign(char *result, char sign);
-char *unsigned_rem(char *l_opp, char *r_opp, char base_last);
+char *unsigned_sub(char *l_opp, char *r_opp, char base_last);
 char *do_str_malloc(int len);
 #endif
