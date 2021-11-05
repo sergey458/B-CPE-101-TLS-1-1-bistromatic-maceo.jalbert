@@ -36,7 +36,7 @@ int my_showstr(char const *str);
 char *my_strcpy(char *dest, char const *src);
 int my_showmem(char const *str, int size);
 char *my_strncpy(char *dest, char const *src, int n);
-char *my_strcat(char *dest, char const *src);
+void my_strcat(char *dest, char const *src);
 char *my_revstr(char *str);
 char *my_strncat(char *dest, char const *src, int nb);
 void my_print_params(int lenght, char **array);
