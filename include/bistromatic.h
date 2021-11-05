@@ -41,7 +41,6 @@ void fill_operator(char **nb1, char **nb2);
 char *my_strcat_s(char *dest, char const *src);
 int wat_c(char *c);
 char **spliter(char *str);
-char *shunting_yard(char **str, int limit);
 char *eval_expr(char *base, char *ops, char *expr, unsigned int size);
 int my_atoi(char *nptr);
 void fill_operator(char **nbr1, char **nbr2);
@@ -50,4 +49,8 @@ char *infin_add(char *l_opp, char *r_opp, char base_last);
 char *s_yard(char *best_sy, char *new, int wat_cr);
 char *best_sy(char **str, int limit);
 char is_nbr(char nbr);
+char *unsigned_add(char *l_opp, char *r_opp, char base_last);
+char *set_sign(char *result, char sign);
+char *unsigned_rem(char *l_opp, char *r_opp, char base_last);
+char *do_str_malloc(int len);
 #endif

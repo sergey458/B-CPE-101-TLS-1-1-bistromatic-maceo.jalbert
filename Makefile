@@ -12,8 +12,10 @@ PROG	=	eval_expr.c	\
 		deciphering.c	\
 		my_atoi.c	\
 		infin_add.c	\
+		infin_rem.c	\
+		comparator.c	\
+		base_tools.c	\
 		stack.c		\
-		shunting_yard.c	\
 		spliter.c
 
 MAIN	=	main.c
