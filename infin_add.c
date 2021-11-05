@@ -87,6 +87,6 @@ char *infin_add(char *l_opp, char *r_opp, char base_last)
         result = unsigned_sub(l_opp, &r_opp[1], base_last);
         return result;
     }
-    unsigned_add(l_opp, r_opp, base_last);
+    result = unsigned_add(l_opp, r_opp, base_last);
     return result;
 }

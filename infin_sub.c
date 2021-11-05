@@ -90,6 +90,6 @@ char *infin_sub(char *l_opp, char *r_opp, char base_last)
         result = set_sign(result, '+');
         return result;
     }
-    unsigned_sub(l_opp, r_opp, base_last);
+    result = unsigned_sub(l_opp, r_opp, base_last);
     return result;
 }
