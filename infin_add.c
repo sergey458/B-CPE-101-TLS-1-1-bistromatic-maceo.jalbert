@@ -6,7 +6,7 @@
 */
 
 #include "include/my.h"
-#include "bistromatic.h"
+#include "include/bistromatic.h"
 #include <stdlib.h>
 
 char *do_str_malloc(int len)
@@ -59,20 +59,13 @@ char base_last(char *base)
     result = len + '0' - 1;
 }
 
-static char *rem_zero(char *str_nbr)
-{
-    int i = 0;
-    for (i; str_nbr[i] == '0'; i++);
-    return &str_nbr[i];
-}
-
 char *initilize_add(char *l_opp, char *r_opp)
 {
     long len = 0;
     char *result = NULL;
 
     len = my_strlen(l_opp) + my_strlen(r_opp);
-    result = do_str_malloc(len + 1);
+    result = do_str_malloc(len);
     my_memset(result, '0', len);
     fill_operator(&l_opp, &r_opp);
     l_opp = my_revstr(l_opp);
@@ -81,6 +74,14 @@ char *initilize_add(char *l_opp, char *r_opp)
 }
 
 char *infin_add(char *l_opp, char *r_opp, char base_last)
+{
+    char *result = NULL;
+
+    result = unsigned_add(l_opp, r_opp, base_last);
+    return result;
+}
+
+char *unsigned_add(char *l_opp, char *r_opp, char base_last)
 {
     char *result = NULL;
     int ret = 0;
@@ -98,6 +99,5 @@ char *infin_add(char *l_opp, char *r_opp, char base_last)
     if (ret == 1)
         result[index] = '1';
     result = my_revstr(result);
-    result = rem_zero(result);
     return result;
 }

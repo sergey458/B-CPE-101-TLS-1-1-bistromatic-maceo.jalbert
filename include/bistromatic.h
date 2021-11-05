@@ -36,7 +36,7 @@ stack_t *initialize(void);
 void push(stack_t *stack, char *new_str_nbr);
 char *pop(stack_t *stack);
 char *showtop(stack_t *stack);
-char *rem_zero(char *str_nb, int spacing);
+char *rem_zero(char *nb, int spacing);
 void fill_operator(char **nb1, char **nb2);
 char *my_strcat_s(char *dest, char const *src);
 int wat_c(char *c);
@@ -49,4 +49,5 @@ char *deciphering(char *key, char *ciphe);
 char *infin_add(char *l_opp, char *r_opp, char base_last);
 char *s_yard(char *best_sy, char *new, int wat_cr);
 char *best_sy(char **str, int limit);
+char is_nbr(char nbr);
 #endif
