@@ -19,7 +19,7 @@ stack_t *initialize(void)
     {
         write(2, "error: stack don't exist", 25);
     }
-    element->str_nbr = NULL;
+    element->str_nbr = "";
     element->next = NULL;
     stack->first = element;
     return stack;
@@ -66,6 +66,7 @@ char *showtop(stack_t *stack)
     last_element = stack->first;
     if (stack != NULL && stack->first != NULL) {
         last_nbr = last_element->str_nbr;
-    }
+    } else
+        last_nbr = "";
     return last_nbr;
 }

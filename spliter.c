@@ -5,6 +5,10 @@
 ** Split the initial string into numerous string
 */
 
+#include <stddef.h>
+#include <stdlib.h>
+#include "include/my.h"
+
 int is_numb_or_oper(char c)
 {
     if (c == '+' || c == '-' || c == '/' || c == '%' || c == '*' || c == '(' || c == ')')

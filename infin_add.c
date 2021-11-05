@@ -6,35 +6,20 @@
 */
 
 #include "include/my.h"
+#include "include/bistromatic.h"
 #include <stdlib.h>
+#include <unistd.h>
 
-static char *set_zero(int length1, int length2, char *nb)
+char *do_str_malloc(int len)
 {
     char *result = NULL;
-    int diff = length2 - length1;
-    int index = diff;
 
-    result = malloc(sizeof(char) * (length2 - 1));
-    my_memset(result, '0', length2);
-    while (index < length2) {
-        result[index] = nb[index - diff];
-        index++;
+    result = malloc(sizeof(char) * (len + 1));
+    if (result == 0) {
+        my_putstr(ERROR_MSG);
+        exit(EXIT_MALLOC);
     }
     return result;
-}
-
-void fill_operator(char **nb1, char **nb2)
-{
-    int length1 = 0;
-    int length2 = 0;
-
-    length1 = my_strlen(*nb1);
-    length2 = my_strlen(*nb2);
-    if (length1 < length2) {
-        *nb1 = set_zero(length1, length2, *nb1);
-    } else {
-        *nb2 = set_zero(length2, length1, *nb2);
-    }
 }
 
 char base_last(char *base)
@@ -46,38 +31,65 @@ char base_last(char *base)
     result = len + '0' - 1;
 }
 
-static char *rem_zero(char *str_nbr)
+static char *initialize_add(char **l_opp, char **r_opp)
 {
-    int i = 0;
-    for (i; str_nbr[i] == '0'; i++);
-    return &str_nbr[i];
+    long len = 0;
+    char *result = NULL;
+
+    len = my_strlen(*l_opp) + my_strlen(*r_opp);
+    result = do_str_malloc(len);
+    my_memset(result, '0', len);
+    fill_operator(l_opp, r_opp);
+    *l_opp = my_revstr(*l_opp);
+    *r_opp = my_revstr(*r_opp);
+    return result;
 }
 
-char *infin_add(char *l_opp, char *r_opp, char base_last)
+char *unsigned_add(char *l_opp, char *r_opp, char base_last)
 {
     char *result = NULL;
-    long len = 0;
     int ret = 0;
     int index = 0;
 
-    len = my_strlen(l_opp) + my_strlen(r_opp);
-    result = malloc(sizeof(char) * (len + 1));
-    my_memset(result, '0', len);
-    fill_operator(&l_opp, &r_opp);
-    l_opp = my_revstr(l_opp);
-    r_opp = my_revstr(r_opp);
+    result = initialize_add(&l_opp, &r_opp);
     for (index = 0; l_opp[index] != '\0'; index++) {
         result[index] = l_opp[index] + r_opp[index] + ret - '0';
         if (result[index] > base_last) {
             ret = 1;
             result[index] -= base_last - '0' + 1;
-        } else {
+        } else
             ret = 0;
-        }
     }
     if (ret == 1)
         result[index] = '1';
     result = my_revstr(result);
-    result = rem_zero(result);
+    return result;
+}
+
+char *infin_add(char *l_opp, char *r_opp, char base_last)
+{
+    char *result = NULL;
+
+    if (is_nbr(l_opp[0]) == 0) {
+        write(2, "error: (in set_rem_sign) not a nbr", 35);
+	exit(EXIT_USAGE);
+    }
+    if (l_opp[0] == '-' && r_opp[0] == '-') {
+        result = unsigned_add(&l_opp[1], &r_opp[1], base_last);
+        result = set_sign(result, '-');
+        return result;
+    }
+    if (l_opp[0] == '-' && is_nbr(r_opp[0]) == '2') {
+        result = unsigned_sub(r_opp, &l_opp[1], base_last);
+        result = rem_zero(result, 0, '1');
+        return result;
+    }
+    if (is_nbr(l_opp[0]) == '2' && r_opp[0] == '-') {
+        result = unsigned_sub(l_opp, &r_opp[1], base_last);
+        result = rem_zero(result, 0, '1');
+        return result;
+    }
+    result = unsigned_add(l_opp, r_opp, base_last);
+    result = set_sign(result, '+');
     return result;
 }
