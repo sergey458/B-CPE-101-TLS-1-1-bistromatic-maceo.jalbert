@@ -1,4 +1,3 @@
-
 /*
 ** EPITECH PROJECT, 2021
 ** tests
@@ -7,6 +6,7 @@
 */
 
 #include <criterion/criterion.h>
+#include <stddef.h>
 #include "../include/bistromatic.h"
 #include "../include/my.h"
 
@@ -16,9 +16,11 @@ TestSuite(base_fct);
 
 Test(base_fct, fill_operator_1)
 {
-    char *nbr1 = "123";
-    char *nbr2 = "12";
+    char *nbr1 = NULL;
+    char *nbr2 = NULL;
 
+    nbr1 = my_strdup("123");
+    nbr2 = my_strdup("12");
     fill_operator(&nbr1, &nbr2);
     cr_assert_str_eq(nbr1, "123");
     cr_assert_str_eq(nbr2, "012");
@@ -26,9 +28,11 @@ Test(base_fct, fill_operator_1)
 
 Test(base_fct, fill_operator_2)
 {
-    char *nbr1 = "12";
-    char *nbr2 = "123";
+    char *nbr1 = NULL;
+    char *nbr2 = NULL;
 
+    nbr1 = my_strdup("12");
+    nbr2 = my_strdup("123");
     fill_operator(&nbr1, &nbr2);
     cr_assert_str_eq(nbr1, "012");
     cr_assert_str_eq(nbr2, "123");
@@ -61,6 +65,61 @@ Test(base_fct, infin_add_2_pos)
 
     result = infin_add(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "21");
+}
+
+Test(base_fct, infin_add_lopp_pos_ropp_neg)
+{
+    char *l_opp = "9";
+    char *r_opp = "-10";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-1");
+}
+
+Test(base_fct, infin_add_lopp_pos_ropp_neg_2)
+{
+    char *l_opp = "10";
+    char *r_opp = "-9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "1");
+}
+
+Test(base_fct, infin_add_lopp_neg_ropp_pos)
+{
+    char *l_opp = "-10";
+    char *r_opp = "9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-1");
+}
+
+Test(base_fct, infin_add_lopp_neg_ropp_pos_2)
+{
+    char *l_opp = "-9";
+    char *r_opp = "10";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "1");
+}
+
+Test(base_fct, infin_add_lopp_neg_ropp_neg)
+{
+    char *l_opp = "-10";
+    char *r_opp = "-9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-19");
 }
 
 Test(base_fct, infin_add_up_limit)
@@ -115,8 +174,8 @@ Test(base_fct, shunting_yard)
     pt_str[1] = malloc(sizeof(char*) * 2);
     pt_str[1] = "+";
     pt_str[2] = malloc(sizeof(char*) * 3);
-    pt_str[2] = "23";*/
+    pt_str[2] = "23";
     pt_str = spliter("123+21");
     result = shunting_yard(pt_str, limit);
-    cr_assert_str_eq(result, "123 21 +");
+    cr_assert_str_eq(result, "123 21 +");*/
 }
