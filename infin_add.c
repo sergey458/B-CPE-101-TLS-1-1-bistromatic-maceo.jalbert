@@ -31,17 +31,17 @@ char base_last(char *base)
     result = len + '0' - 1;
 }
 
-char *initialize_add(char *l_opp, char *r_opp)
+static char *initialize_add(char **l_opp, char **r_opp)
 {
     long len = 0;
     char *result = NULL;
 
-    len = my_strlen(l_opp) + my_strlen(r_opp);
+    len = my_strlen(*l_opp) + my_strlen(*r_opp);
     result = do_str_malloc(len);
     my_memset(result, '0', len);
-    fill_operator(&l_opp, &r_opp);
-    l_opp = my_revstr(l_opp);
-    r_opp = my_revstr(r_opp);
+    fill_operator(l_opp, r_opp);
+    *l_opp = my_revstr(*l_opp);
+    *r_opp = my_revstr(*r_opp);
     return result;
 }
 
@@ -51,7 +51,7 @@ char *unsigned_add(char *l_opp, char *r_opp, char base_last)
     int ret = 0;
     int index = 0;
 
-    result = initialize_add(l_opp, r_opp);
+    result = initialize_add(&l_opp, &r_opp);
     for (index = 0; l_opp[index] != '\0'; index++) {
         result[index] = l_opp[index] + r_opp[index] + ret - '0';
         if (result[index] > base_last) {
@@ -81,12 +81,15 @@ char *infin_add(char *l_opp, char *r_opp, char base_last)
     }
     if (l_opp[0] == '-' && is_nbr(r_opp[0]) == '2') {
         result = unsigned_sub(r_opp, &l_opp[1], base_last);
+        result = rem_zero(result, 0, '1');
         return result;
     }
     if (is_nbr(l_opp[0]) == '2' && r_opp[0] == '-') {
         result = unsigned_sub(l_opp, &r_opp[1], base_last);
+        result = rem_zero(result, 0, '1');
         return result;
     }
     result = unsigned_add(l_opp, r_opp, base_last);
+    result = set_sign(result, '+');
     return result;
 }

@@ -11,19 +11,19 @@
 
 char is_nbr(char nbr)
 {
-    if (nbr > '0' && nbr < '9')
+    if (nbr >= '0' && nbr <= '9')
         return '2';
     if (nbr == '-' | nbr == '+')
         return '1';
     return '0';
 }
 
-// remove 0 chaup to spacing before the nb 
-char *rem_zero(char *nbr, int spacing)
+// remove '0' up to spacing before the nb ('1' for digits & '2' for sign) 
+char *rem_zero(char *nbr, int spacing, char limit)
 {
     int i = 0;
 
-    for (i; (is_nbr(nbr[i]) != '1' | nbr[i] == '0') && nbr[i] != '\0' ; i++)
+    for (i; (is_nbr(nbr[i]) < limit | nbr[i] == '0') && nbr[i] != '\0' ; i++);
     return &nbr[i - spacing];
 }
 

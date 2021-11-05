@@ -36,7 +36,7 @@ stack_t *initialize(void);
 void push(stack_t *stack, char *new_str_nbr);
 char *pop(stack_t *stack);
 char *showtop(stack_t *stack);
-char *rem_zero(char *nb, int spacing);
+char *rem_zero(char *nb, int spacing, char limit);
 void fill_operator(char **nb1, char **nb2);
 char *my_strcat_s(char *dest, char const *src);
 int wat_c(char *c);

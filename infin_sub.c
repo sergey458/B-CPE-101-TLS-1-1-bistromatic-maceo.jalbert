@@ -13,29 +13,29 @@
 char *set_sign(char *str_nb, char sign)
 {
     if (sign == '-') {
-        str_nb = rem_zero(str_nb, 1);
+        str_nb = rem_zero(str_nb, 1, '2');
         str_nb[0] = '-';
         return str_nb;
     } else if (sign == '+') {
-        str_nb = rem_zero(str_nb, 0);
+        str_nb = rem_zero(str_nb, 0, '2');
         return str_nb;
     } else {
         write(2, "error : not a sign", 19);
-        return str_nb;
+        exit(EXIT_USAGE);
     }
 }
 
-char *initialize_sub(char *l_opp, char *r_opp)
+static char *initialize_sub(char **l_opp, char **r_opp)
 {
     long len = 0;
     char *result = NULL;
 
-    len = my_strlen(l_opp) + my_strlen(r_opp);
+    len = my_strlen(*l_opp) + my_strlen(*r_opp);
     result = do_str_malloc(len);
     my_memset(result, '0', len);
-    l_opp = my_revstr(l_opp);
-    r_opp = my_revstr(r_opp);
-    fill_operator(&l_opp, &r_opp);
+    *l_opp = my_revstr(*l_opp);
+    *r_opp = my_revstr(*r_opp);
+    fill_operator(l_opp, r_opp);
     return result;
 }
 
@@ -45,7 +45,7 @@ char *unsigned_sub(char *l_opp, char *r_opp, char base_last)
     int index = 0;
     int ret = 0;
 
-    result = initialize_sub(l_opp, r_opp);
+    result = initialize_sub(&l_opp, &r_opp);
     for (index = 0; l_opp[index] != '\0'; index++) {
         result[index] = l_opp[index] - r_opp[index] - ret + '0';
         if (result[index] < '0') {
@@ -55,7 +55,7 @@ char *unsigned_sub(char *l_opp, char *r_opp, char base_last)
             ret = 0;
         }
     }
-    rem_zero(result, 1);
+    rem_zero(result, 1, '2');
     result = my_revstr(result);
     if (ret == 1)
         result[0]  = '-';
@@ -91,5 +91,6 @@ char *infin_sub(char *l_opp, char *r_opp, char base_last)
         return result;
     }
     result = unsigned_sub(l_opp, r_opp, base_last);
+    result = rem_zero(result, 0, '1');
     return result;
 }
