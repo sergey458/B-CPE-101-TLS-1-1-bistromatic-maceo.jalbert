@@ -53,4 +53,5 @@ char *unsigned_add(char *l_opp, char *r_opp, char base_last);
 char *set_sign(char *result, char sign);
 char *unsigned_sub(char *l_opp, char *r_opp, char base_last);
 char *do_str_malloc(int len);
+void sort_without_sign(char **l_opp, char **r_opp, char *re_sign);
 #endif
