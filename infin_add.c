@@ -6,7 +6,7 @@
 */
 
 #include "include/my.h"
-#include "bistromatic.h"
+#include "include/bistromatic.h"
 #include <stdlib.h>
 
 char *do_str_malloc(int len)
