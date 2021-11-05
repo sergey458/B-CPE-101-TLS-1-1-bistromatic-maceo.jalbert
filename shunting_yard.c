@@ -53,9 +53,9 @@ char *shunting_yard(char **str, int limit)
                 my_strcat_s(betterstring, (const char*)pop(stack)); 
             push(stack, str[cnt]);
         }
-        if (wat_c(str[cnt][0]) == 3)
+        if (wat_c(str[cnt][0]) == 4)
             push(stack, str[cnt]);
-        if (wat_c(str[cnt][0]) == 4) {
+        if (wat_c(str[cnt][0]) == 3) {
             for (int cnt2 = cnt; wat_c(str[cnt][0]) != 3 ; cnt2++)
                 my_strcat_s(betterstring, (const char*)pop(stack));
             pop(stack);
