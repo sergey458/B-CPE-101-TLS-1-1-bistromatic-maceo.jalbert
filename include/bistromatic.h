@@ -46,6 +46,7 @@ int my_atoi(char *nptr);
 void fill_operator(char **nbr1, char **nbr2);
 char *deciphering(char *key, char *ciphe);
 char *infin_add(char *l_opp, char *r_opp, char base_last);
+char *infin_sub(char *l_opp, char *r_opp, char base_last);
 char *s_yard(char *best_sy, char *new, int wat_cr, stack_t *stack);
 char *best_sy(char **str, int limit);
 char is_nbr(char nbr);
