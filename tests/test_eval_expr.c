@@ -154,7 +154,7 @@ Test(infin_sub, infin_sub_2_pos)
     char base_last = '9';
     char *result = NULL;
 
-    result = infin_add(l_opp, r_opp, base_last);
+    result = infin_sub(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "3");
 }
 
@@ -165,7 +165,7 @@ Test(infin_sub, infin_sub_lopp_pos_ropp_neg)
     char base_last = '9';
     char *result = NULL;
 
-    result = infin_add(l_opp, r_opp, base_last);
+    result = infin_sub(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "19");
 }
 
@@ -176,7 +176,7 @@ Test(infin_sub, infin_sub_lopp_pos_ropp_neg_2)
     char base_last = '9';
     char *result = NULL;
 
-    result = infin_add(l_opp, r_opp, base_last);
+    result = infin_sub(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "19");
 }
 
@@ -187,7 +187,7 @@ Test(infin_sub, infin_sub_lopp_neg_ropp_pos)
     char base_last = '9';
     char *result = NULL;
 
-    result = infin_add(l_opp, r_opp, base_last);
+    result = infin_sub(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "-19");
 }
 
@@ -198,7 +198,7 @@ Test(infin_sub, infin_sub_lopp_neg_ropp_pos_2)
     char base_last = '9';
     char *result = NULL;
 
-    result = infin_add(l_opp, r_opp, base_last);
+    result = infin_sub(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "-19");
 }
 
@@ -209,7 +209,7 @@ Test(infin_sub, infin_sub_lopp_neg_ropp_neg)
     char base_last = '9';
     char *result = NULL;
 
-    result = infin_add(l_opp, r_opp, base_last);
+    result = infin_sub(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "-1");
 }
 
@@ -220,7 +220,7 @@ Test(base_fct, infin_sub_up_limit)
     char base_last = '9';
     char *result = NULL;
 
-    result = infin_add(l_opp, r_opp, base_last);
+    result = infin_sub(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "-8");
 }
 
