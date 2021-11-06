@@ -7,7 +7,7 @@
 
 #include "include/my.h"
 #include <stdio.h>
-#include "infin_add.c"
+#include "include/bistromatic.h"
 #include <stdlib.h>
 
 char *char_table(char *ptr1)
@@ -162,17 +162,4 @@ char *multip(char *ptr1, char *ptr2, char base_last)
 	k++;
     }
     return result;
-}
-
-int main()
-{
-    char str1[] = "23";
-    char *ptr1 = &str1[0];
-    char str2[] = "3";
-    char *ptr2 = &str2[0];
-    char base = '9';
-
-    multip(ptr1, ptr2, base);
-    //char_table(ptr1);
-    return 0;
 }

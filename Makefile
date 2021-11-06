@@ -17,7 +17,8 @@ PROG	=	eval_expr.c	\
 		stack.c		\
 		spliter.c	\
 		comparator.c	\
-		multip.c
+		multip.c	\
+		best_sy.c
 
 MAIN	=	main.c
 

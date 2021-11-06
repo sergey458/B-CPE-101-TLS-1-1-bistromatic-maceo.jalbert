@@ -40,7 +40,7 @@ char *rem_zero(char *nb, int spacing, char limit);
 void fill_operator(char **nb1, char **nb2);
 char *my_strcat_s(char *dest, char const *src);
 int wat_c(char *c);
-char **spliter(char *str);
+char *spliter(char *str);
 char *eval_expr(char *base, char *ops, char *expr, unsigned int size);
 int my_atoi(char *nptr);
 void fill_operator(char **nbr1, char **nbr2);
