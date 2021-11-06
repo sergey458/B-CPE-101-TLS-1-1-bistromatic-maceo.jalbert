@@ -8,6 +8,8 @@
 
 EXEC	=	calc
 
+TESTEXEC	=	calc_test
+
 PROG	=	eval_expr.c	\
 		deciphering.c	\
 		my_atoi.c	\
@@ -17,8 +19,8 @@ PROG	=	eval_expr.c	\
 		stack.c		\
 		spliter.c	\
 		comparator.c	\
-		multip.c	\
-		best_sy.c
+		best_sy.c	\
+		multip.c
 
 MAIN	=	main.c
 
@@ -80,8 +82,9 @@ fclean: clean
 	rm -f $(OBJ)
 	rm -f ./lib/$(LIB)
 	rm -f $(EXEC)
+	rm -f $(TESTEXEC)
 
 re: fclean all
 
 test: fclean $(LIB) $(TEST) $(PROG)
-	gcc -o $(EXEC) $(TEST) $(PROG) -lcriterion -L./lib -lmy
+	gcc -o $(TESTEXEC) $(TEST) $(PROG) -lcriterion -L./lib -lmy

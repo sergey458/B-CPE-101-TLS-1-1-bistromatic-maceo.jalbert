@@ -5,17 +5,10 @@
 ** Split the initial string into numerous string
 */
 
+#include "include/my.h"
 #include "include/bistromatic.h"
 #include <stdlib.h>
 #include <stddef.h>
-
-char *best_sy(char **str, int limit);
-
-int my_strlen(char *str)
-{
-    for (int cnt = 0; str[cnt] != ('\0'); cnt++)
-    return (cnt);    
-}
 
 int is_num_or_ope(char c)
 {
