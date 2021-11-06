@@ -10,8 +10,6 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-char *Showtop0(void);
-
 char *my_strcat_s(char *dest, char const *src)
 {
     int cnt = 0;
