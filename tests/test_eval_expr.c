@@ -12,9 +12,21 @@
 
 void fill_operator(char **nb1, char **nb2);
 
-TestSuite(base_fct);
+TestSuite(fill_operator);
 
-Test(base_fct, fill_operator_1)
+TestSuite(my_atoi);
+
+TestSuite(infin_add);
+
+TestSuite(infin_sub);
+
+TestSuite(decript);
+
+TestSuite(spliter);
+
+TestSuite(best_sy);
+
+Test(fill_operator, fill_operator_1)
 {
     char *nbr1 = NULL;
     char *nbr2 = NULL;
@@ -26,7 +38,7 @@ Test(base_fct, fill_operator_1)
     cr_assert_str_eq(nbr2, "012");
 }
 
-Test(base_fct, fill_operator_2)
+Test(fill_operator, fill_operator_2)
 {
     char *nbr1 = NULL;
     char *nbr2 = NULL;
@@ -38,7 +50,7 @@ Test(base_fct, fill_operator_2)
     cr_assert_str_eq(nbr2, "123");
 }
 
-Test(base_fct, my_atoi_pos)
+Test(my_atoi, my_atoi_pos)
 {
     char *str_nbr = "12";
     int result = 0;
@@ -47,7 +59,7 @@ Test(base_fct, my_atoi_pos)
     cr_assert_eq(result, 12);
 }
 
-Test(base_fct, my_atoi_neg)
+Test(my_atoi, my_atoi_neg)
 {
     char *str_nbr = "-12";
     int result = 0;
@@ -56,18 +68,20 @@ Test(base_fct, my_atoi_neg)
     cr_assert_eq(result, -12);
 }
 
-Test(base_fct, infin_add_2_pos)
+Test(infin_add, infin_add_2_pos)
 {
-    char *l_opp = "12";
-    char *r_opp = "9";
+    char *l_opp = NULL;
+    char *r_opp = NULL;
     char base_last = '9';
     char *result = NULL;
 
+    l_opp = my_strdup("12");
+    r_opp = my_strdup("9");
     result = infin_add(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "21");
 }
 
-Test(base_fct, infin_add_lopp_pos_ropp_neg)
+Test(infin_add, infin_add_lopp_pos_ropp_neg)
 {
     char *l_opp = "9";
     char *r_opp = "-10";
@@ -78,7 +92,7 @@ Test(base_fct, infin_add_lopp_pos_ropp_neg)
     cr_assert_str_eq(result, "-1");
 }
 
-Test(base_fct, infin_add_lopp_pos_ropp_neg_2)
+Test(infin_add, infin_add_lopp_pos_ropp_neg_2)
 {
     char *l_opp = "10";
     char *r_opp = "-9";
@@ -89,7 +103,7 @@ Test(base_fct, infin_add_lopp_pos_ropp_neg_2)
     cr_assert_str_eq(result, "1");
 }
 
-Test(base_fct, infin_add_lopp_neg_ropp_pos)
+Test(infin_add, infin_add_lopp_neg_ropp_pos)
 {
     char *l_opp = "-10";
     char *r_opp = "9";
@@ -100,7 +114,7 @@ Test(base_fct, infin_add_lopp_neg_ropp_pos)
     cr_assert_str_eq(result, "-1");
 }
 
-Test(base_fct, infin_add_lopp_neg_ropp_pos_2)
+Test(infin_add, infin_add_lopp_neg_ropp_pos_2)
 {
     char *l_opp = "-9";
     char *r_opp = "10";
@@ -111,7 +125,7 @@ Test(base_fct, infin_add_lopp_neg_ropp_pos_2)
     cr_assert_str_eq(result, "1");
 }
 
-Test(base_fct, infin_add_lopp_neg_ropp_neg)
+Test(infin_add, infin_add_lopp_neg_ropp_neg)
 {
     char *l_opp = "-10";
     char *r_opp = "-9";
@@ -122,7 +136,7 @@ Test(base_fct, infin_add_lopp_neg_ropp_neg)
     cr_assert_str_eq(result, "-19");
 }
 
-Test(base_fct, infin_add_up_limit)
+Test(infin_add, infin_add_up_limit)
 {
     char *l_opp = "99";
     char *r_opp = "9";
@@ -133,7 +147,84 @@ Test(base_fct, infin_add_up_limit)
     cr_assert_str_eq(result, "108");
 }
 
-Test(base_fct, deciphering)
+Test(infin_sub, infin_sub_2_pos)
+{
+    char *l_opp = "12";
+    char *r_opp = "9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "3");
+}
+
+Test(infin_sub, infin_sub_lopp_pos_ropp_neg)
+{
+    char *l_opp = "9";
+    char *r_opp = "-10";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "19");
+}
+
+Test(infin_sub, infin_sub_lopp_pos_ropp_neg_2)
+{
+    char *l_opp = "10";
+    char *r_opp = "-9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "19");
+}
+
+Test(infin_sub, infin_sub_lopp_neg_ropp_pos)
+{
+    char *l_opp = "-10";
+    char *r_opp = "9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-19");
+}
+
+Test(infin_sub, infin_sub_lopp_neg_ropp_pos_2)
+{
+    char *l_opp = "-9";
+    char *r_opp = "10";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-19");
+}
+
+Test(infin_sub, infin_sub_lopp_neg_ropp_neg)
+{
+    char *l_opp = "-10";
+    char *r_opp = "-9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-1");
+}
+
+Test(base_fct, infin_sub_up_limit)
+{
+    char *l_opp = "1";
+    char *r_opp = "9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = infin_add(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-8");
+}
+
+Test(decript, deciphering)
 {
     char key[] = "0123456789ABC";
     char ciphe[] = "A+1*30";
@@ -143,10 +234,10 @@ Test(base_fct, deciphering)
     cr_assert_str_eq(result, ":+1*30");
 }
 
-Test(base_fct, spliter)
+Test(spliter, spliter)
 {
     char *str = "12+5";
-    char **result = NULL;
+    char *result = NULL;
     char **pt_str = NULL;
 
     pt_str = malloc(sizeof(char**) * 4);
@@ -162,7 +253,7 @@ Test(base_fct, spliter)
     cr_assert_str_eq(result[2], pt_str[2]);
 }
 
-Test(base_fct, shunting_yard)
+Test(best_sy, shunting_yard)
 {
     char **pt_str = NULL;
     int limit = 2;
