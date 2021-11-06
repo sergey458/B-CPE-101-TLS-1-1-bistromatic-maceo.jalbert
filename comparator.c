@@ -16,8 +16,8 @@ static char *smallest_from_nbr(char *l_opp, char *r_opp)
     char *r_nbr = NULL;
     int i = 0;
 
-    l_nbr = my_revstr(l_nbr);
-    r_nbr = my_revstr(r_nbr);
+    l_nbr = my_revstr(l_opp);
+    r_nbr = my_revstr(r_opp);
     while (l_nbr[i] != '\0') {
         if (l_nbr[i] < r_nbr[i])
             return l_opp;
@@ -52,7 +52,7 @@ void sort_without_sign(char **l_opp, char **r_opp, char *ret_sign)
     char *temp = NULL;
 
     smallest = give_smallest(rem_zero(*l_opp, 0, '2'), rem_zero(*r_opp, 0, '2'));
-    if (smallest == *r_opp) {
+    if (smallest == rem_zero(*r_opp, 0, '2')) {
         temp = my_strdup(*r_opp);
         *r_opp = my_strdup(*l_opp);
         *l_opp = my_strdup(temp);

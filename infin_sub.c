@@ -94,6 +94,10 @@ char *infin_sub(char *l_opp, char *r_opp, char base_last)
     }
     sort_without_sign(&l_opp, &r_opp, &ret_sign);
     result = unsigned_sub(r_opp, l_opp, base_last);
+    if (ret_sign == '-')
+        ret_sign = '+';
+    else
+        ret_sign = '-';
     result = set_sign(result, ret_sign);
     return result;
 }
