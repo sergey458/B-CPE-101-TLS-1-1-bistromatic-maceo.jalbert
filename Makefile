@@ -20,7 +20,9 @@ PROG	=	eval_expr.c	\
 		spliter.c	\
 		comparator.c	\
 		best_sy.c	\
-		multip.c
+		multip.c	\
+		error_handling.c\
+		operation_tools.c
 
 MAIN	=	main.c
 

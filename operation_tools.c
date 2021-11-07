@@ -7,6 +7,8 @@
 
 #include "include/my.h"
 #include "include/bistromatic.h"
+#include <stdlib.h>
+#include <unistd.h>
 
 char *set_sign(char *str_nb, char sign)
 {
