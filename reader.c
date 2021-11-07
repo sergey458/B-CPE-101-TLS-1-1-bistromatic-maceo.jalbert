@@ -7,20 +7,23 @@
 
 #include "include/bistromatic.h"
 #include "include/my.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <stdio.h>
 
 int do_operation(char c, char last_base)
 {
     if (c == '*' | c == '/' | c == '%' | c == '+' | c == '-') {
         if (c == '*')
-            stack(multip(pop(math),pop(math),last_base),math);
+            push(multip(pop(math),pop(math),last_base),math);
         if (c == '/')
-            stack(divis(pop(math),pop(math),last_base),math);
+            push(divis(pop(math),pop(math),last_base),math);
         if (c == '%')
-            stack(modulo(pop(math),pop(math),last_base),math);
+            push(modulo(pop(math),pop(math),last_base),math);
         if (c == '+')
-            stack(infin_add(pop(math),pop(math),last_base),math);
+            push(infin_add(pop(math),pop(math),last_base),math);
         if (c == '-')
-            stack(infin_sub(pop(math),pop(math),last_base),math);
+            push(infin_sub(pop(math),pop(math),last_base),math);
         return (1);
     }
     return (0);
@@ -29,19 +32,996 @@ int do_operation(char c, char last_base)
 int reader(char *best_sy, char last_base)
 {
     char *temp;
-
-    temp = malloc(size_of(char) * my_strlen(best_sy) + 1);
-    for (int cnt = 0; str[cnt] != '\0'; cnt++) {
-        if (is_numb_or_ope(str[cnt]) == 2) {
-            do_operation(str[cnt],last_base);
+    //Initialiser une struct de type stack_t nommée math
+    /*
+coucou
+je
+ne
+farm
+pas
+les
+ligne
+n'est
+ce
+pas
+jalbert
+quand
+dit
+tu quand
+on
+est
+plusieurs
+a
+jouez
+a
+ce
+jeu
+hein
+jalbert
+répond
+jalbert
+lol
+mdr
+ptdr
+on
+rigole
+jalbert
+n'est-ce
+pas
+lol
+mdr
+mdr
+coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  
+coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          
+lol                                                                                          
+mdr                                                                                          
+mdr  coucou                                                                                       
+je                                                                                           
+ne                                                                                           
+farm                                                                                         
+pas                                                                                          
+les                                                                                          
+ligne                                                                                        
+n'est                                                                                        
+ce                                                                                           
+pas                                                                                          
+jalbert                                                                                      
+quand                                                                                        
+dit                                                                                          
+tu quand                                                                                     
+on                                                                                           
+est                                                                                          
+plusieurs                                                                                    
+a                                                                                            
+jouez                                                                                        
+a                                                                                            
+ce                                                                                           
+jeu                                                                                          
+hein                                                                                         
+jalbert                                                                                      
+répond                                                                                       
+jalbert                                                                                      
+lol                                                                                          
+mdr                                                                                          
+ptdr                                                                                         
+on                                                                                           
+rigole                                                                                       
+jalbert                                                                                      
+n'est-ce                                                                                     
+pas                                                                                          *
+lol                                                                                          *
+mdr                                                                                          
+mdr  
+     */
+    temp = malloc(sizeof(char) * my_strlen(best_sy) + 1);
+    for (int cnt = 0; best_sy[cnt] != '\0'; cnt++) {
+        if (is_numb_or_ope(best_sy[cnt]) == 2) {
+            do_operation(best_sy[cnt],last_base);
             cnt++;
         }
-        if (is_numb_or_ope(str[cnt] == 1)) {
-            for (int cnt1 = 0; str[cnt] != ' ' | str[cnt] != '\0' ;cnt++ cnt1++)
-                temp[cnt1] = str[cnt];
+        if (is_numb_or_ope(best_sy[cnt] == 1)) {
+            for (int cnt1 = 0; best_sy[cnt] != ' ' | best_sy[cnt] != '\0' ;cnt++, cnt1++)
+                temp[cnt1] = best_sy[cnt];
             push(temp,math);
             temp = NULL;
         }
     }
-    putstr(pop(math));
+    my_putstr(pop(math));
 }
