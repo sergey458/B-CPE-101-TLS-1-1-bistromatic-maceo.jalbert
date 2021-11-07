@@ -49,6 +49,7 @@ char *spliter(char *str)
                 splited[cnt1][cnt2] = str[cnt];
             }
             cnt1++;
+            cnt--;
         }
         if (temp == 3) {
             splited[cnt1] = do_str_malloc(1);
