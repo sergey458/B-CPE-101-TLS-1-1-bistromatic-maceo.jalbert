@@ -28,6 +28,8 @@ TestSuite(spliter);
 
 TestSuite(best_sy);
 
+TestSuite(reader);
+
 Test(fill_operator, fill_operator_1)
 {
     char *nbr1 = NULL;
@@ -320,7 +322,7 @@ Test(spliter, spliter2)
     cr_assert_str_eq(result, "123 + 341 - 15");
 }
 
-Test(best_sy, shunting_yard)
+Test(best_sy, best_sy)
 {
     char **pt_str = NULL;
     int limit = 3;
@@ -336,4 +338,15 @@ Test(best_sy, shunting_yard)
     //pt_str = spliter("123+21");
     result = best_sy(pt_str, limit);
     cr_assert_str_eq(result, "123 21 +");
+}
+
+Test(reader, reader1)
+{
+    char *str = NULL;
+    int result = 0;
+    char base_last = '9';
+
+    str = my_strdup("123 21 +");
+    result = reader(str, base_last);
+    cr_assert_eq(result, 144);
 }
