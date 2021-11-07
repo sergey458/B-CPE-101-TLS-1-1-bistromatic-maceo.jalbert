@@ -57,17 +57,17 @@ char *s_yard(char *best_sy, char *new, int wat_cr, stack_t *stack)
         push(stack,new);
     else if (wat_cr == 2)
         while (wat_c(showtop(stack)) != 3)
-            best_sy=(my_strcat_s(best_sy, pop(stack)));
+            best_sy = my_strcat_s(best_sy, pop(stack));
     return (best_sy);
 }
 
 char *best_sy(char **str, int limit)
 {
     int wat_cr = 0;
-    char *best_sy_s;
+    char *best_sy_s = NULL;
     stack_t *stack = initialize();
 
-    best_sy_s = malloc(sizeof(char) * limit * 100);
+    best_sy_s = do_str_malloc(limit * 100 - 1);
     for (int cnt = 0; cnt < limit; cnt++) {
         wat_cr = wat_c(str[cnt]);
         best_sy_s = s_yard(best_sy_s, str[cnt], wat_cr, stack);

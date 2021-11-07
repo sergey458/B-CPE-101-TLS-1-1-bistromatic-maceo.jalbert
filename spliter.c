@@ -27,11 +27,11 @@ char *spliter(char *str)
 {
     char **splited = NULL;
     int cnt1 = 0;
-    int temp =0;
-    
+    int temp = 0;
+
     splited = malloc(sizeof(char*) * my_strlen(str));
     for (int cnt = 0; str[cnt] != '\0' ; cnt++) {
-        temp = is_num_or_ope(str[cnt],str[cnt - 1]);
+        temp = is_num_or_ope(str[cnt], str[cnt - 1]);
         if (temp >= 2) {
             splited[cnt1] = malloc(sizeof(char) * my_strlen(str) + 1);
             for (int cnt2 = 0; temp >= 2 && str[cnt] != '\0'; cnt2++, cnt++) {
@@ -40,12 +40,12 @@ char *spliter(char *str)
                     cnt2++;
                 }
                 splited[cnt1][cnt2] = str[cnt];
-                temp = is_num_or_ope(str[cnt],str[cnt - 1]);
+                temp = is_num_or_ope(str[cnt], str[cnt - 1]);
             }
             cnt1++;
         }
         if (temp == 1) {
-            splited[cnt1] = malloc(sizeof(char) * 2);
+            splited[cnt1] = do_str_malloc(1);
             splited[cnt1][0] = str[cnt];
             cnt1++;
         }
