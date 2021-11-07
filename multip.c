@@ -9,139 +9,71 @@
 #include <stdio.h>
 #include "include/bistromatic.h"
 #include <stdlib.h>
+#include <unistd.h>
 
-char *char_table(char *ptr1)
+static char *initialize_multip(char **ptr1, char **ptr2, char **one)
 {
-    int i = 0;
-    char *nbs;
+    long len = 0;
+    char *result = NULL;
 
-    nbs = malloc(sizeof(char) * 6);
-    while (ptr1[i] != '\0') {
-        if (ptr1[i] == '0') {
-            nbs[i] = '0';
-        }
-        if (ptr1[i] == '1') {
-            nbs[i] = '1';
-	}
-        if (ptr1[i] == '2') {
-            nbs[i] = '2';
-        }
-        if (ptr1[i] == '3') {
-            nbs[i] = '3';
-        }
-        if (ptr1[i] == '4') {
-            nbs[i] = '4';
-        }
-        if (ptr1[i] == '5') {
-            nbs[i] = '5';
-        }
-        if (ptr1[i] == '6') {
-            nbs[i] = '6';
-        }
-        if (ptr1[i] == '7') {
-            nbs[i] = '7';
-        }
-        if (ptr1[i] == '8') {
-            nbs[i] = '8';
-        }
-        if (ptr1[i] == '9') {
-            nbs[i] = '9';
-        }
-        i++;
-    }
-    int k = 0;
-    while (nbs[k] != '\0') {
-        k++;
-    }
-    return nbs;
+    len = my_strlen(*ptr1) + my_strlen(*ptr2);
+    result = do_str_malloc(len);
+    my_memset(result, '0', len);
+    *one = do_str_malloc(1);
+    *one[0] = '1';
+    return result;
 }
 
-int number(char *ptr, int index)
+static char is_full_zero(char *str_nbr)
 {
-    int nbr;
-    int i = 0;
-
-    while (ptr[i] != '\0') {
-        if (i == index) {
-            if (ptr[i] == '0') {
-                nbr = 0;
-            }
-            if (ptr[i] == '1') {
-                nbr = 1;
-            }
-            if (ptr[i] == '2') {
-                nbr = 2;
-            }
-            if (ptr[i] == '3') {
-                nbr = 3;
-            }
-            if (ptr[i] == '4') {
-                nbr = 4;
-            }
-            if (ptr[i] == '5') {
-                nbr = 5;
-            }
-            if (ptr[i] == '6') {
-                nbr = 6;
-            }
-            if (ptr[i] == '7') {
-                nbr = 7;
-            }
-            if (ptr[i] == '8') {
-                nbr = 8;
-            }
-            if (ptr[i] == '9') {
-                nbr = 9;
-            }
-        }
-        i++;
+    for (int i = 0; str_nbr[i] != '\0'; i++) {
+        if (str_nbr[i] != '0')
+            return 'n';
     }
-    return nbr;
+    return 'y';
+}
+
+char *unsigned_multip(char *ptr1, char *ptr2, char base_last)
+{
+    char sign = '+';
+    char *one = NULL;
+    char *result = NULL;
+
+    result = initialize_multip(&ptr1, &ptr2, &one);
+    while (is_full_zero(ptr1) == 'n') {
+        result = unsigned_add(rem_zero(result, 0, '2'), ptr2, base_last);
+        ptr1 = unsigned_sub(ptr1, one, base_last);
+        ptr1 = &ptr1[1];
+    }
+    return result;
 }
 
 char *multip(char *ptr1, char *ptr2, char base_last)
 {
-    int i = 0;
-    int j = 0;
-    char *tab;
-    char *result;
-    char *car1;
-    int nb;
-    char un;
-    int index = 0;
-    int lock = 0;
-    int coef = 1;
+    char *result = NULL;
 
-    result = my_strdup(ptr2);
-    tab = char_table(ptr1);
-    j = my_strlen(tab);
-    car1 = my_revstr(tab);
-    int compteur = j;
-    while (j != 0) {
-        nb = number(car1, index) * coef;
-        while (nb != 0) {
-            if (lock == 1) {
-                result = infin_add(result, ptr2, base_last);
-                int k = 0;
-                while (result[k] != '\0') {
-                    k++;
-                }
-                k = 0;
-		while (ptr2[k] != '\0') {
-                    k++;
-                }
-            }
-            nb--;
-            lock = 1;
-        }
-        index++;
-        j--;
-        i++;
-        coef = coef * 10;
+    if (is_nbr(ptr1[0]) == 0) {
+        write(2, "error: (in set_rem_sign) not a nbr", 35);
+        exit(EXIT_USAGE);
     }
-    int k = 0;
-    while (tab[k] != '\0') {
-	k++;
+    if (ptr1[0] == '-' && ptr2[0] == '-') {
+        result = unsigned_multip(&ptr1[1], &ptr2[1], base_last);
+        result = set_sign(result, '+');
+        return result;
     }
+    if (ptr1[0] == '-' && is_nbr(ptr2[0]) == '2') {
+        ptr1 = &ptr1[1];
+        result = unsigned_multip(ptr1, ptr2, base_last);
+        result = set_sign(result, '-');
+        return result;
+    }
+    if (is_nbr(ptr1[0]) == '2' && ptr2[0] == '-') {
+        ptr2 = &ptr2[1];
+        result = unsigned_multip(ptr1, ptr2, base_last);
+        result = set_sign(result, '-');
+        return result;
+    }
+    result = unsigned_multip(ptr1, ptr2, base_last);
+    result = set_sign(result, '+');
     return result;
 }

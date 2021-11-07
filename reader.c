@@ -32,7 +32,9 @@ int do_operation(char c, char last_base)
 int reader(char *best_sy, char last_base)
 {
     char *temp;
-    //Initialiser une struct de type stack_t nommée math                                    
+    stack_t *math = NULL;
+
+    math = initialize();
     temp = malloc(sizeof(char) * my_strlen(best_sy) + 1);
     for (int cnt = 0; best_sy[cnt] != '\0'; cnt++) {
         if (is_numb_or_ope(best_sy[cnt]) == 2) {
