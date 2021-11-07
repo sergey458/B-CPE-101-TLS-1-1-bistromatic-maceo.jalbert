@@ -5,109 +5,81 @@
 ** A program which divides one number per another.
 */
 
+#include "include/bistromatic.h"
 #include "include/my.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-int number(char *ptr, int index)
+char *number(int compteur)
 {
-    int nbr;
+    char *diff;
     int i = 0;
-    while (ptr[i] != '\0') {
-        if (i == index) {
-            if (ptr[i] == '0') {
-                nbr = 0;
-            }
-            if (ptr[i] == '1') {
-                nbr = 1;
-            }
-            if (ptr[i] == '2') {
-                nbr = 2;
-            }
-            if (ptr[i] == '3') {
-                nbr = 3;
-            }
-            if (ptr[i] == '4') {
-                nbr = 4;
-            }
-            if (ptr[i] == '5') {
-                nbr = 5;
-            }
-            if (ptr[i] == '6') {
-                nbr = 6;
-            }
-            if (ptr[i] == '7') {
-                nbr = 7;
-            }
-            if (ptr[i] == '8') {
-                nbr = 8;
-            }
-            if (ptr[i] == '9') {
-                nbr = 9;
-            }
-            //printf("%d", nbr);
+    int box;
+    diff = malloc(sizeof(char) * (compteur + 1));
+    while (compteur != 0) {
+        box = compteur / 10;
+        if (box != 0) {
+            compteur = compteur % 10;
+        }
+        if (box == 0) {
+            box = compteur;
+            compteur = 0;
+        }
+        if (box == 0) {
+            diff[i] = '0';
+        }
+        if (box == 1) {
+            diff[i] = '1';
+        }
+        if (box == 2) {
+            diff[i] = '2';
+        }
+        if (box == 3) {
+            diff[i] = '3';
+        }
+        if (box == 4) {
+            diff[i] = '4';
+        }
+        if (box == 5) {
+            diff[i] = '5';
+        }
+        if (box == 6) {
+            diff[i] = '6';
+        }
+        if (box == 7) {
+            diff[i] = '7';
+        }
+        if (box == 8) {
+            diff[i] = '8';
+        }
+        if (box == 9) {
+            diff[i] = '9';
         }
         i++;
     }
-    return nbr;
+    return diff;
 }
 
-int divis(char *ptr1, char *ptr2, char base)
+char *divis(char *ptr1, char *ptr2, char base)
 {
-    int l = 0;
-    int nb = 0;
-    char *rev1;
-    int index = 0;
-    int coef = 1;
     int lock = 0;
     char *result;
-    int nb2 = 0;
-    char *rev2;
-    int compteur = 0;
-    int reste = 0;
-
-    l = my_strlen(ptr1);
-    rev1 = my_revstr(ptr1);
-    rev2 = my_revstr(ptr2);
-    result = my_strdup(ptr2);
+    int compteur = -1;
+    result = my_strdup(ptr1);
+    int i = 0;
     int j = 0;
-    while (l != 0) {
-        //my_putchar(rev1[j]);
-        nb = number(rev1, index) * coef;
-        printf("%d", nb);
-        if (l >= my_strlen(ptr2)) {
-            nb2 = number(rev2, 0);
-            printf("%c", 'a');
-            printf("%d", nb2);
-            printf("%c", 'a');
-            if (nb >= nb2) {
-                printf("%c", 'b');
-                while (nb > nb2) {
-                    nb = nb - nb2;
-                    printf("%d", nb);
-                    compteur++;
-                    my_putchar(compteur + 48);
-                }
+    char *ptr;
+    while (lock != 1) {
+        while (result[j] != '\0') {
+            if (result[i] == '-') {
+                lock = 1;
             }
+            j++;
         }
-        l--;
-        index++;
-        coef = coef * 10;
-        j++;
+        j = 0;
+        result = infin_sub(result, ptr2, base);
+        compteur++;
     }
-    return 0;
+    ptr = number(compteur);
+    return ptr;
 }
-
-/*int main()
-{
-    char str1[] = "12";
-    char *ptr1 = &str1[0];
-    char str2[] = "4";
-    char *ptr2 = &str2[0];
-    char base = '9';
-
-    divis(ptr1, ptr2, base);
-    //char_table(ptr1);
-    return 0;
-}
-*/
