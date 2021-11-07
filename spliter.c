@@ -31,8 +31,7 @@ char *spliter(char *str)
 
     splited = malloc(sizeof(char*) * my_strlen(str));
     for (int cnt = 0; str[cnt] != '\0' ; cnt++) {
-        if (cnt != 0)
-            temp = is_num_or_ope(str[cnt], str[cnt - 1]);
+        temp = is_num_or_ope(str[cnt + 1], str[cnt]);
         if (temp <= 2) {
             splited[cnt1] = malloc(sizeof(char) * my_strlen(str) + 1);
             for (int cnt2 = 0; temp <= 2 && str[cnt] != '\0'; cnt2++, cnt++) {
