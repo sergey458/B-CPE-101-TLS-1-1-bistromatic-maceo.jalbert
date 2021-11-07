@@ -73,6 +73,6 @@ char *best_sy(char **str, int limit)
         best_sy_s = s_yard(best_sy_s, str[cnt], wat_cr, stack);
     }
     while (wat_c(showtop(stack)) != 0)
-        best_sy_s = my_strcat_s(best_sy_s,pop(stack));
-    my_putstr(best_sy_s);
+        best_sy_s = my_strcat_s(best_sy_s, pop(stack));
+    return (best_sy_s);
 }
