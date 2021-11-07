@@ -323,17 +323,17 @@ Test(spliter, spliter2)
 Test(best_sy, shunting_yard)
 {
     char **pt_str = NULL;
-    int limit = 2;
+    int limit = 3;
     char *result = NULL;
 
-    /*pt_str = malloc(sizeof(char**) * 4);
+    pt_str = malloc(sizeof(char**) * 3);
     pt_str[0] = malloc(sizeof(char*) * 4);
     pt_str[0] = "123";
     pt_str[1] = malloc(sizeof(char*) * 2);
     pt_str[1] = "+";
     pt_str[2] = malloc(sizeof(char*) * 3);
     pt_str[2] = "23";
-    pt_str = spliter("123+21");
-    result = shunting_yard(pt_str, limit);
-    cr_assert_str_eq(result, "123 21 +");*/
+    //pt_str = spliter("123+21");
+    result = best_sy(pt_str, limit);
+    cr_assert_str_eq(result, "123 21 +");
 }
