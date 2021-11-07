@@ -49,3 +49,4 @@ int reader(char *best_sy, char last_base)
         }
     }
     my_putstr(pop(math));       
+}
