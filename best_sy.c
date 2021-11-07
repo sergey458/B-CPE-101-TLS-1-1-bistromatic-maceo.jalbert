@@ -14,6 +14,7 @@ char *my_strcat_s(char *dest, char const *src)
 {
     int cnt = 0;
 
+    dest = malloc(sizeof(char) * my_strlen(dest) * 2 + 1);
     for (int cnt2 = cnt; dest[cnt] != '\0'; cnt2++)
         cnt++;
     dest[cnt] = ' ';
