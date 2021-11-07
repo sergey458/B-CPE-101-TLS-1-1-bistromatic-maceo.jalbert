@@ -33,13 +33,13 @@ char *spliter(char *str)
         if (temp <= 2) {
             splited[cnt1] = malloc(sizeof(char) * my_strlen(str) + 1);
             for (int cnt2 = 0; temp <= 2 && str[cnt] != '\0'; cnt2++, cnt++) {
-                temp = is_num_or_ope(str[cnt]);         
+                temp = is_num_or_ope(str[cnt]);
                 if (cnt2 == 0 && temp == 2 && is_num_or_ope(str[cnt - 1]) >= 2) {
                     splited[cnt1][cnt2] = '-';
                     cnt2++;
                 }
                 splited[cnt1][cnt2] = str[cnt];
-                temp = is_num_or_ope(str[cnt + 1]);                
+                temp = is_num_or_ope(str[cnt + 1]);
             }
             cnt1++;
         }
