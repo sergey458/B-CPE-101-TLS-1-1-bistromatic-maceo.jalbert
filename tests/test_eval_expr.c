@@ -20,6 +20,8 @@ TestSuite(infin_add);
 
 TestSuite(infin_sub);
 
+TestSuite(multip);
+
 TestSuite(decript);
 
 TestSuite(spliter);
@@ -213,7 +215,7 @@ Test(infin_sub, infin_sub_lopp_neg_ropp_neg)
     cr_assert_str_eq(result, "-1");
 }
 
-Test(base_fct, infin_sub_up_limit)
+Test(infin_sub, infin_sub_up_limit)
 {
     char *l_opp = "1";
     char *r_opp = "9";
@@ -222,6 +224,72 @@ Test(base_fct, infin_sub_up_limit)
 
     result = infin_sub(l_opp, r_opp, base_last);
     cr_assert_str_eq(result, "-8");
+}
+
+Test(multip, multip_2_pos)
+{
+    char *l_opp = "12";
+    char *r_opp = "9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = multip(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "108");
+}
+
+Test(multip, multip_lopp_pos_ropp_neg)
+{
+    char *l_opp = "9";
+    char *r_opp = "-10";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = multip(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-90");
+}
+
+Test(multip, multip_lopp_pos_ropp_neg_2)
+{
+    char *l_opp = "10";
+    char *r_opp = "-9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = multip(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-90");
+}
+
+Test(multip, multip_lopp_neg_ropp_pos)
+{
+    char *l_opp = "-10";
+    char *r_opp = "9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = multip(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-90");
+}
+
+Test(multip, multip_lopp_neg_ropp_pos_2)
+{
+    char *l_opp = "-9";
+    char *r_opp = "10";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = multip(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "-90");
+}
+
+Test(multip, multip_lopp_neg_ropp_neg)
+{
+    char *l_opp = "-10";
+    char *r_opp = "-9";
+    char base_last = '9';
+    char *result = NULL;
+
+    result = multip(l_opp, r_opp, base_last);
+    cr_assert_str_eq(result, "90");
 }
 
 Test(decript, deciphering)
