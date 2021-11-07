@@ -137,7 +137,7 @@ char *multip(char *ptr1, char *ptr2, char base_last)
         index++;
         j--;
         i++;
-        coef = coef * 10; 
+        coef = coef * 10;
     }
     int k = 0;
     while (tab[k] != '\0') {
