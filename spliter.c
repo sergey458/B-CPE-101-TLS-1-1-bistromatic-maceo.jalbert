@@ -29,7 +29,7 @@ char *spliter(char *str)
     int cnt1 = 0;
     int temp =0;
     
-    splited = malloc(sizeof(char*) * my_strlen(spliter));
+    splited = malloc(sizeof(char*) * my_strlen(str));
     for (int cnt = 0; str[cnt] != '\0' ; cnt++) {
         temp = is_num_or_ope(str[cnt],str[cnt - 1]);
         if (temp >= 2) {
