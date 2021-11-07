@@ -37,11 +37,11 @@ int reader(char *best_sy, char last_base)
     math = initialize();
     temp = malloc(sizeof(char) * my_strlen(best_sy) + 1);
     for (int cnt = 0; best_sy[cnt] != '\0'; cnt++) {
-        if (is_num_or_ope(best_sy[cnt], best_sy[cnt - 1]) == 2) {
+        if (is_num_or_ope(best_sy[cnt]) == 2) {
             do_operation(best_sy[cnt],last_base, math);
             cnt++;
         }
-        if (is_num_or_ope(best_sy[cnt], best_sy[cnt - 1]) == 1) {
+        if (is_num_or_ope(best_sy[cnt]) == 1) {
             for (int cnt1 = 0; best_sy[cnt] != ' ' | best_sy[cnt] != '\0' ;cnt++, cnt1++)
                 temp[cnt1] = best_sy[cnt];
             push(math, temp);

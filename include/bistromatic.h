@@ -60,5 +60,5 @@ char *do_str_malloc(int len);
 void sort_without_sign(char **l_opp, char **r_opp, char *re_sign);
 int do_operation(char c, char last_base, stack_t *math);
 int reader(char *best_sy, char last_base);
-int is_num_or_ope(char c, char d);
+int is_num_or_ope(char c);
 #endif
