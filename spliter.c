@@ -22,7 +22,7 @@ int is_num_or_ope(char c, char d)
         return (1);
     return (5);
 }
-    
+
 char *spliter(char *str)
 {
     char **splited = NULL;
