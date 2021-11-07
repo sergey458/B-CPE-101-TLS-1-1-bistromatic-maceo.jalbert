@@ -22,6 +22,9 @@ PROG	=	eval_expr.c	\
 		best_sy.c	\
 		multip.c	\
 		error_handling.c\
+		reader.c	\
+		modulo.c	\
+		division.c	\
 		operation_tools.c
 
 MAIN	=	main.c
