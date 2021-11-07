@@ -23,7 +23,7 @@ int is_biggest(char *big, char little)
     return(answer);
 }
 
-char *modulo(char const *modulo, const char *nmb)
+char *modulo(char const *modulo, const char *nmb,char last_base)
 {
     char *result;
     
@@ -31,7 +31,7 @@ char *modulo(char const *modulo, const char *nmb)
         return (nmb);
     result = malloc(sizeof(char) * my_strlen(nmb) + 1);
     while (is_biggest(nmb, result) == 2)
-        result = infin_add(result,modulo,base_last);
-    result = sub(result,modulo,base_last);
-    return (infin_sub(nmb,result));   
+        result = infin_add(result,modulo,last_base);
+    result = sub(result,modulo,last_base);
+    return (infin_sub(nmb,result));
 }
