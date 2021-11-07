@@ -10,13 +10,11 @@
 #include <stdlib.h>
 #include <stddef.h>
 
-int is_num_or_ope(char c, char d)
+int is_num_or_ope(char c)
 {
-    if (c == '-') {
-        if (d == '+' || d == '-' || d == '/' || d == '%' || d == '*' || c == '(' || c == ')')
-            return (2);
-    }
-    if (c == '+' || c == '-' || c == '/' || c == '%' || c == '*' || c == '(' || c == ')')
+    if (c == '-')
+        return (2);
+    if (c == '+' || c == '/' || c == '%' || c == '*' || c == '(' || c == ')')
         return (3);
     if (c >= 48 && c <= 57)
         return (1);
@@ -31,16 +29,17 @@ char *spliter(char *str)
 
     splited = malloc(sizeof(char*) * my_strlen(str));
     for (int cnt = 0; str[cnt] != '\0' ; cnt++) {
-        temp = is_num_or_ope(str[cnt + 1], str[cnt]);
+        temp = is_num_or_ope(str[cnt]);
         if (temp <= 2) {
             splited[cnt1] = malloc(sizeof(char) * my_strlen(str) + 1);
             for (int cnt2 = 0; temp <= 2 && str[cnt] != '\0'; cnt2++, cnt++) {
-                if (cnt2 == 0 && temp == 2) {
+                temp = is_num_or_ope(str[cnt]);         
+                if (cnt2 == 0 && temp == 2 && is_num_or_ope(str[cnt - 1]) >= 2) {
                     splited[cnt1][cnt2] = '-';
                     cnt2++;
                 }
                 splited[cnt1][cnt2] = str[cnt];
-                temp = is_num_or_ope(str[cnt + 1], str[cnt]);
+                temp = is_num_or_ope(str[cnt + 1]);                
             }
             cnt1++;
         }
