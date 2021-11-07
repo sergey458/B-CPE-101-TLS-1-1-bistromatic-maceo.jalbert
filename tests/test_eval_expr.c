@@ -302,23 +302,22 @@ Test(decript, deciphering)
     cr_assert_str_eq(result, ":+1*30");
 }
 
-Test(spliter, spliter)
+Test(spliter, spliter1)
 {
     char *str = "12+5";
     char *result = NULL;
-    char **pt_str = NULL;
 
-    pt_str = malloc(sizeof(char**) * 4);
-    pt_str[0] = malloc(sizeof(char*) * 4);
-    pt_str[0] = "12";
-    pt_str[1] = malloc(sizeof(char*) * 2);
-    pt_str[1] = "+";
-    pt_str[2] = malloc(sizeof(char*) * 3);
-    pt_str[2] = "5";
     result = spliter(str);
-    cr_assert_str_eq(result[0], pt_str[0]);
-    cr_assert_str_eq(result[1], pt_str[1]);
-    cr_assert_str_eq(result[2], pt_str[2]);
+    cr_assert_str_eq(result, "12 + 5");
+}
+
+Test(spliter, spliter2)
+{
+    char *str = "123+341-15";
+    char *result = NULL;
+
+    result = spliter(str);
+    cr_assert_str_eq(result, "123 + 341 - 15");
 }
 
 Test(best_sy, shunting_yard)
