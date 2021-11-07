@@ -68,7 +68,7 @@ char *best_sy(char **str, int limit)
     stack_t *stack = initialize();
 
     best_sy_s = malloc(sizeof(char) * limit * 100);
-    for (int cnt = 0; cnt <= limit; cnt++) {
+    for (int cnt = 0; cnt < limit; cnt++) {
         wat_cr = wat_c(str[cnt]);
         best_sy_s = s_yard(best_sy_s, str[cnt], wat_cr, stack);
     }
