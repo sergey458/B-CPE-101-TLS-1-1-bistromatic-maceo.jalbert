@@ -13,7 +13,7 @@
 int is_num_or_ope(char c, char d)
 {
     if (c == '-') {
-        if (d >= 48 && d <= 57)
+        if (d == '+' || d == '-' || d == '/' || d == '%' || d == '*' || c == '(' || c == ')')
             return (2);
     }
     if (c == '+' || c == '-' || c == '/' || c == '%' || c == '*' || c == '(' || c == ')')
@@ -29,7 +29,7 @@ char *spliter(char *str)
     int cnt1 = 0;
     int temp =0;
     
-    splited = malloc(sizeof(char*) * 100);
+    splited = malloc(sizeof(char*) * my_strlen(spliter));
     for (int cnt = 0; str[cnt] != '\0' ; cnt++) {
         temp = is_num_or_ope(str[cnt],str[cnt - 1]);
         if (temp >= 2) {
