@@ -10,21 +10,6 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-char *set_sign(char *str_nb, char sign)
-{
-    if (sign == '-') {
-        str_nb = rem_zero(str_nb, 1, '2');
-        str_nb[0] = '-';
-        return str_nb;
-    } else if (sign == '+') {
-        str_nb = rem_zero(str_nb, 0, '2');
-        return str_nb;
-    } else {
-        write(2, "error : not a sign", 19);
-        exit(EXIT_USAGE);
-    }
-}
-
 static char *initialize_sub(char **l_opp, char **r_opp)
 {
     long len = 0;

@@ -9,6 +9,18 @@
 #include "include/bistromatic.h"
 #include <stdlib.h>
 
+char *do_str_malloc(int len)
+{
+    char *result = NULL;
+
+    result = malloc(sizeof(char) * (len + 1));
+    if (result == 0) {
+        my_putstr(ERROR_MSG);
+        exit(EXIT_MALLOC);
+    }
+    return result;
+}
+
 char is_nbr(char nbr)
 {
     if (nbr >= '0' && nbr <= '9')

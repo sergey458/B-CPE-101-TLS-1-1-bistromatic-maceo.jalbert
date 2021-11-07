@@ -63,6 +63,7 @@ int number(char *ptr, int index)
 {
     int nbr;
     int i = 0;
+
     while (ptr[i] != '\0') {
         if (i == index) {
             if (ptr[i] == '0') {
@@ -121,7 +122,6 @@ char *multip(char *ptr1, char *ptr2, char base_last)
     //my_put_nbr(j);
     car1 = my_revstr(tab);
     //my_putstr(car1);
-
     int compteur = j;
     while (j != 0) {
         //un = tab[i];

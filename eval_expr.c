@@ -8,9 +8,9 @@
 #include "include/my.h"
 #include "include/bistromatic.h"
 
-char *eval_expr(char *base, char *ops,
-                char *expr, unsigned int size)
+char *eval_expr(char *base, char *ops, char *expr, unsigned int size)
 {
-    expr = deciphering(base, expr);    
+    expr = deciphering(base, expr);
+    expr = spliter(expr);
     return expr;
 }

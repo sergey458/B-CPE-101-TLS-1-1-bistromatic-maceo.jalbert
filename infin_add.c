@@ -10,26 +10,6 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-char *do_str_malloc(int len)
-{
-    char *result = NULL;
-
-    result = malloc(sizeof(char) * (len + 1));
-    if (result == 0) {
-        my_putstr(ERROR_MSG);
-        exit(EXIT_MALLOC);
-    }
-    return result;
-}
-
-char base_last(char *base)
-{
-    char result = 0;
-    int len = 0;
-
-    len = my_strlen(base);
-    result = len + '0' - 1;
-}
 
 static char *initialize_add(char **l_opp, char **r_opp)
 {
