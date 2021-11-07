@@ -47,13 +47,10 @@ char *char_table(char *ptr1)
         if (ptr1[i] == '9') {
             nbs[i] = '9';
         }
-        //my_putchar(nbs[i]);
         i++;
     }
-    //nbs[i] = '\0';
     int k = 0;
-    while (nbs[k] != '\0'){
-        //my_putchar(nbs[k]);
+    while (nbs[k] != '\0') {
         k++;
     }
     return nbs;
@@ -96,7 +93,6 @@ int number(char *ptr, int index)
             if (ptr[i] == '9') {
                 nbr = 9;
             }
-            //printf("%d", nbr);
         }
         i++;
     }
@@ -119,46 +115,32 @@ char *multip(char *ptr1, char *ptr2, char base_last)
     result = my_strdup(ptr2);
     tab = char_table(ptr1);
     j = my_strlen(tab);
-    //my_put_nbr(j);
     car1 = my_revstr(tab);
-    //my_putstr(car1);
     int compteur = j;
     while (j != 0) {
-        //un = tab[i];
-        //my_putchar(un);
         nb = number(car1, index) * coef;
-        //printf("%d", nb);
-        //printf("%d", index);
         while (nb != 0) {
             if (lock == 1) {
                 result = infin_add(result, ptr2, base_last);
-                my_putchar(63);
                 int k = 0;
-                while (result[k] != '\0'){
-                    my_putchar(result[k]);
+                while (result[k] != '\0') {
                     k++;
                 }
                 k = 0;
-		while (ptr2[k] != '\0'){
-                    // my_putchar(ptr2[k]);
+		while (ptr2[k] != '\0') {
                     k++;
                 }
-                //printf("%d", coef);
             }
             nb--;
             lock = 1;
         }
-        //my_putstr(result);
         index++;
-        //printf("%d", j);
         j--;
         i++;
         coef = coef * 10; 
     }
     int k = 0;
-    while (tab[k] != '\0'){
-        //my_putchar(tab[k]);
-        my_putchar(car1[k]);
+    while (tab[k] != '\0') {
 	k++;
     }
     return result;
