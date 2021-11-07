@@ -11,19 +11,19 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int do_operation(char c, char last_base)
+int do_operation(char c, char last_base, stack_t *math)
 {
     if (c == '*' | c == '/' | c == '%' | c == '+' | c == '-') {
         if (c == '*')
-            push(multip(pop(math),pop(math),last_base),math);
+            push(math, multip(pop(math),pop(math),last_base));
         if (c == '/')
-            push(divis(pop(math),pop(math),last_base),math);
+            push(math, divis(pop(math),pop(math),last_base));
         if (c == '%')
-            push(modulo(pop(math),pop(math),last_base),math);
+            push(math, modulo(pop(math),pop(math),last_base));
         if (c == '+')
-            push(infin_add(pop(math),pop(math),last_base),math);
+            push(math, infin_add(pop(math),pop(math),last_base));
         if (c == '-')
-            push(infin_sub(pop(math),pop(math),last_base),math);
+            push(math, infin_sub(pop(math),pop(math),last_base));
         return (1);
     }
     return (0);
@@ -37,16 +37,16 @@ int reader(char *best_sy, char last_base)
     math = initialize();
     temp = malloc(sizeof(char) * my_strlen(best_sy) + 1);
     for (int cnt = 0; best_sy[cnt] != '\0'; cnt++) {
-        if (is_numb_or_ope(best_sy[cnt]) == 2) {
-            do_operation(best_sy[cnt],last_base);
+        if (is_num_or_ope(best_sy[cnt], best_sy[cnt - 1]) == 2) {
+            do_operation(best_sy[cnt],last_base, math);
             cnt++;
         }
-        if (is_numb_or_ope(best_sy[cnt] == 1)) {
+        if (is_num_or_ope(best_sy[cnt], best_sy[cnt - 1]) == 1) {
             for (int cnt1 = 0; best_sy[cnt] != ' ' | best_sy[cnt] != '\0' ;cnt++, cnt1++)
                 temp[cnt1] = best_sy[cnt];
-            push(temp,math);
+            push(math, temp);
             temp = NULL;
         }
     }
-    my_putstr(pop(math));       
+    my_putstr(pop(math));
 }

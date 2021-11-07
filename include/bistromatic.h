@@ -48,6 +48,8 @@ char *deciphering(char *key, char *ciphe);
 char *infin_add(char *l_opp, char *r_opp, char base_last);
 char *infin_sub(char *l_opp, char *r_opp, char base_last);
 char *multip(char *l_opp, char *r_opp, char base_last);
+char *divis(char *l_opp, char *r_opp, char base_last);
+char *modulo(char *l_opp, char *r_opp, char base_last);
 char *s_yard(char *best_sy, char *new, int wat_cr, stack_t *stack);
 char *best_sy(char **str, int limit);
 char is_nbr(char nbr);
@@ -56,6 +58,7 @@ char *set_sign(char *result, char sign);
 char *unsigned_sub(char *l_opp, char *r_opp, char base_last);
 char *do_str_malloc(int len);
 void sort_without_sign(char **l_opp, char **r_opp, char *re_sign);
-int do_operation(char c, char last_base);
+int do_operation(char c, char last_base, stack_t *math);
 int reader(char *best_sy, char last_base);
+int is_num_or_ope(char c, char d);
 #endif

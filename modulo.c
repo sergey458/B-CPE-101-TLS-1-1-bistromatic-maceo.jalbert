@@ -28,7 +28,7 @@ int is_biggest(char const *big, char const *little)
     return(answer);
 }
 
-char *modulo(char const *modulo, const char *nmb,char last_base)
+char *modulo(char *modulo, char *nmb, char last_base)
 {
     char *result;
 
