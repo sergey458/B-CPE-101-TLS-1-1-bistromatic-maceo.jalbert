@@ -1,8 +1,0 @@
-*~
-*.out
-*.o
-*#
-lib/libmy.a
-calc
-calc_test
-main_test.c
