@@ -6,7 +6,6 @@
 */
 
 #include "bistromatic_lib.h"
-#include "bistromatic.h"
 
 int my_strlen(char *str)
 {

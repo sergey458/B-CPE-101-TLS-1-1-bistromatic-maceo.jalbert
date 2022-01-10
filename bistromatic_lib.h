@@ -10,6 +10,11 @@
     #include <stdlib.h>
     #include <stdio.h>
     #include <unistd.h>
+    #define SYNTAX_ERROR_MSG "syntax error"
+    #define ERROR_MSG        "error"
+    #define SPL_CNT number_splited[cnt_slot + 1]
+    #define OPER cnt_oper
+    char *eval_expr(char *base, char *ops, char *expr, unsigned int size);
     int my_strlen(char *str);
     void my_putstr(char *str);
     int my_atoi(char *str);

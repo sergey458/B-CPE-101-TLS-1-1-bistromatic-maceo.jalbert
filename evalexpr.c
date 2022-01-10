@@ -6,7 +6,6 @@
 */
 
 #include "bistromatic_lib.h"
-#include "bistromatic.h"
 
 char *eval_expr(char *base, char *ops, char *expr, unsigned int size)
 {
@@ -82,16 +81,16 @@ char *math(char *number, char *operator, int number_cnt, int size)
     int cnt_slot = 0;
 
     number_splited = super_split(number, size);
-    for (int cnt_oper = 0; number_cnt > 1;number_cnt--, cnt_oper++, cnt_slot++) {
-        if (operator[cnt_oper] == '+')
+    for (int OPER = 0; number_cnt > 1;number_cnt--, OPER++, cnt_slot++) {
+        if (operator[OPER] == '+')
             SPL_CNT = infin_add(SPL_CNT, number_splited[cnt_slot]);
-        if (operator[cnt_oper] == '-')
+        if (operator[OPER] == '-')
             SPL_CNT = infin_sus(SPL_CNT, number_splited[cnt_slot]);
-        if (operator[cnt_oper] == '*')
+        if (operator[OPER] == '*')
             SPL_CNT = multip(SPL_CNT, number_splited[cnt_slot]);
-        if (operator[cnt_oper] == '/')
+        if (operator[OPER] == '/')
             SPL_CNT = divide(SPL_CNT, number_splited[cnt_slot]);
-        if (operator[cnt_oper] == '%')
+        if (operator[OPER] == '%')
             SPL_CNT = modulo(SPL_CNT, number_splited[cnt_slot]);
     }
     return (number_splited[cnt_slot]);

@@ -5,7 +5,6 @@
 ** bistro
 */
 
-#include "bistromatic.h"
 #include "bistromatic_lib.h"
 
 char *divide(char *one, char *two)

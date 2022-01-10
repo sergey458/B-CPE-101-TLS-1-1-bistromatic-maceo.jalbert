@@ -5,7 +5,6 @@
 ** bistro
 */
 
-#include "bistromatic.h"
 #include "bistromatic_lib.h"
 
 void error_check_base(char const *base)
