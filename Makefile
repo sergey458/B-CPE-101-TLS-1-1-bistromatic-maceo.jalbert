@@ -11,7 +11,7 @@ SRC	=	evalexpr.c		\
 		calcul.c				\
 		basic_fonction.c		\
 		errorhandling.c			\
-		main.c
+		bistro_main.c
 
 OBJ	=	$(SRC:.c=.o)
 

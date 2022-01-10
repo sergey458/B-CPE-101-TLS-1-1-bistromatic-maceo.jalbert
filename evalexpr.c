@@ -11,7 +11,7 @@
 char *eval_expr(char *base, char *ops, char *expr, unsigned int size)
 {
     char *result;
-    
+
     error_check_base(base);
     error_check_ops(ops);
     error_check_expr(expr);
@@ -73,7 +73,7 @@ char *spliter(char *str)
     }
     operator[cnt3] = '\0';
     number[cnt1] = '\0';
-    return(math(number, operator, number_cnt, size));
+    return (math(number, operator, number_cnt, size));
 }
 
 char *math(char *number, char *operator, int number_cnt, int size)
@@ -81,19 +81,18 @@ char *math(char *number, char *operator, int number_cnt, int size)
     char **number_splited;
     int cnt_slot = 0;
 
-
     number_splited = super_split(number, size);
     for (int cnt_oper = 0; number_cnt > 1;number_cnt--, cnt_oper++, cnt_slot++) {
         if (operator[cnt_oper] == '+')
-            number_splited[cnt_slot + 1] = infin_add(number_splited[cnt_slot + 1], number_splited[cnt_slot]);
+            SPL_CNT = infin_add(SPL_CNT, number_splited[cnt_slot]);
         if (operator[cnt_oper] == '-')
-            number_splited[cnt_slot + 1] = infin_sus(number_splited[cnt_slot + 1], number_splited[cnt_slot]);
+            SPL_CNT = infin_sus(SPL_CNT, number_splited[cnt_slot]);
         if (operator[cnt_oper] == '*')
-            number_splited[cnt_slot + 1] = multip(number_splited[cnt_slot + 1], number_splited[cnt_slot]);
+            SPL_CNT = multip(SPL_CNT, number_splited[cnt_slot]);
         if (operator[cnt_oper] == '/')
-            number_splited[cnt_slot + 1] = divide(number_splited[cnt_slot + 1], number_splited[cnt_slot]);
+            SPL_CNT = divide(SPL_CNT, number_splited[cnt_slot]);
         if (operator[cnt_oper] == '%')
-            number_splited[cnt_slot + 1] = modulo(number_splited[cnt_slot + 1], number_splited[cnt_slot]); 
+            SPL_CNT = modulo(SPL_CNT, number_splited[cnt_slot]);
     }
     return (number_splited[cnt_slot]);
 }
@@ -110,7 +109,7 @@ char **super_split(char *str, int size)
     for (int cnt = 0; str[cnt] != '\0'; cnt++) {
         if (str[cnt] != ' ') {
             number_splited[cnt1][cnt2] = str[cnt];
-            cnt2++; 
+            cnt2++;
         } else {
             cnt1++;
             number_splited[cnt1] = malloc(sizeof(char) * size + 1);

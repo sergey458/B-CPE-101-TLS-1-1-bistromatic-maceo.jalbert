@@ -13,16 +13,13 @@ static char  *get_expr(unsigned int size)
     char *expr;
 
     if (size <= 0) {
-        my_putstr(SYNTAX_ERROR_MSG);
         exit(84);
     }
     expr = malloc(size + 1);
     if (expr == 0) {
-        my_putstr(ERROR_MSG);
         exit(84);
     }
     if (read(0, expr, size) != size) {
-        my_putstr(ERROR_MSG);
         exit(84);
     }
     expr[size] = 0;
@@ -32,7 +29,6 @@ static char  *get_expr(unsigned int size)
 static void check_ops(char const *ops)
 {
     if (my_strlen(ops) != 7) {
-        my_putstr(SYNTAX_ERROR_MSG);
         exit(84);
     }
 }
@@ -40,7 +36,6 @@ static void check_ops(char const *ops)
 static void check_base(char const *b)
 {
     if (my_strlen(b) < 2) {
-        my_putstr(SYNTAX_ERROR_MSG);
         exit(84);
     }
 }

@@ -11,7 +11,7 @@
 void error_check_base(char const *base)
 {
     int result = 0;
-    
+
     if (base[0] != '0')
         result++;
     if (base[1] != '1')
@@ -30,7 +30,7 @@ void error_check_base(char const *base)
 int error_check_base_sec(char const *base)
 {
     int result = 0;
-    
+
     if (base[5] != '5')
         result++;
     if (base[6] != '6')
@@ -95,4 +95,3 @@ void error_check_expr(char const *expr)
     for (int cnt = 0; expr[cnt] != '\0'; cnt++)
         good_char(expr[cnt]);
 }
-

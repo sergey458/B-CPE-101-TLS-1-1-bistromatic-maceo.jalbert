@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2021
+** bistro
+** File description:
+** My_header for the bistro
+*/
+
 #ifndef BISTROMATIC_LIB
     #define BISTROMATIC_LIB
     #include <stdlib.h>
